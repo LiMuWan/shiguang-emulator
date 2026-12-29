@@ -1,0 +1,22 @@
+{
+  "step_solid_count": 1,
+  "step_valid": true,
+  "step_volume_mm3": 107568.676,
+  "stl_bounds_mm": [
+    54.0,
+    139.0,
+    15.8
+  ],
+  "stl_watertight": true,
+  "stl_winding_consistent": true,
+  "stl_triangle_count": 93532,
+  "stl_volume_mm3": 107560.597,
+  "key_center_probe_hits": 21,
+  "stl_euler_number": 2,
+  "key_pairs_checked": 210,
+  "min_cap_gap_mm": 0.5607,
+  "closest_pair": [
+    "SW5",
+    "SW7"
+  ]
+}

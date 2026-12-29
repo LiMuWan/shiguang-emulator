@@ -1,0 +1,1 @@
+"""Optional Symbian desktop engine."""

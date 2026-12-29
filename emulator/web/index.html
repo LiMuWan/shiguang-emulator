@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="play" content="__HOST_TOKEN__"><title>拾光 · 经典手机模拟器</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="skins.css">
+<link rel="stylesheet" href="devices.css"><link rel="stylesheet" href="apps.css">
+<script defer src="skins.js"></script><script defer src="arcade.js"></script><script defer src="feedback.js"></script><script defer src="studio.js"></script>
+<script defer src="devices.js"></script><script defer src="outline.js"></script><script defer src="desktop.js"></script>
+<script defer src="music.js"></script><script defer src="utilities.js"></script><script defer src="apps.js"></script><script defer src="symbian.js"></script>
+<script defer src="session.js"></script>
+</head><body>
+<header><div class="mast"><div class="brand"><img src="mark.svg" alt=""><strong>拾光</strong><span>经典手机模拟器</span></div>
+<div class="tools">
+<button id="sound" title="按键音 M" aria-label="按键音"></button>
+<button id="full" title="全屏 F" aria-label="全屏"></button>
+<button id="gear" title="设置" aria-label="设置"></button>
+</div></div></header>
+<main>
+<section id="devices">
+<div class="heading"><h2>选择机型</h2><span class="mark" id="modelCount"></span></div>
+<div id="models">
+  <button type="button" id="modelPicker" aria-haspopup="listbox" aria-controls="modelOptions" aria-expanded="false">
+    <span class="tiny" aria-hidden="true"></span>
+    <span class="model-copy"><b></b><em></em></span>
+    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>
+  </button>
+  <div id="modelPopup" hidden>
+    <label class="model-search"><input id="modelQuery" type="search" role="combobox" aria-label="搜索品牌或型号" aria-expanded="false" aria-autocomplete="list" aria-controls="modelOptions" autocomplete="off" maxlength="60" placeholder="搜索品牌或型号"></label>
+    <div id="modelOptions" role="listbox" aria-label="手机型号"></div>
+    <div id="modelEmpty" role="status" hidden>没有匹配的机型</div>
+  </div>
+</div>
+<div id="desktopPrefs" hidden>
+  <button id="pin" type="button" aria-label="游戏时置顶" aria-pressed="false" title="游戏时保持手机置顶（P）">
+    <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4v4l-1 1-8-8 1-1h4l4-4zM9 15l-6 6"/></svg>
+    <span>游戏时置顶</span><kbd>P</kbd><i aria-hidden="true"></i>
+  </button>
+  <p>让手机保持在其他窗口上方。游戏中双击听筒或按 P 切换。</p>
+</div>
+<section class="shelf"><div class="shelf-head"><h3>手机应用</h3><button id="allApps" type="button" title="待机时按 0 打开应用">全部应用 ›</button></div><div id="shortcuts"></div></section>
+<div class="keys">
+<h3>键盘操作</h3>
+<div><span>方向</span><div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></div></div>
+<div><span>确认</span><kbd>Enter</kbd></div>
+<div><span>左右软键</span><div><kbd>Q</kbd><kbd>E</kbd></div></div>
+<div><span>显示 / 隐藏工具</span><kbd>H</kbd></div>
+<div><span>返回桌面</span><kbd>Esc</kbd></div>
+</div>
+</section>
+<section class="stage">
+<div id="host"></div>
+<div id="zoomHost"></div>
+<div id="controls">
+<button id="home" title="退出游戏 Esc" aria-label="退出游戏"></button>
+<i></i>
+<button id="reset" title="重启游戏" aria-label="重启游戏"></button>
+<button id="zoom" title="放大屏幕 Z" aria-label="放大屏幕"></button>
+<button id="focus" title="沉浸模式 H" aria-label="沉浸模式"></button>
+</div>
+</section>
+<section id="library">
+<div class="heading"><h2>游戏库 <small id="amount"></small></h2>
+<div class="mini"><button title="搜索游戏" aria-label="搜索游戏" id="searchBtn"></button><button aria-label="只看收藏" id="favorites" title="只看收藏"></button></div></div>
+<label class="search" hidden><input type="search" placeholder="输入游戏名" id="search" maxlength="60"></label>
+<div id="filters"></div>
+<div id="games"></div>
+<button id="add">导入游戏与应用</button>
+<div class="hint">MRP · JAR · APK · SIS / SISX · N-Gage</div>
+</section>
+</main>
+<input type="file" hidden multiple accept=".jar,.mrp,.apk,.sis,.sisx,.n-gage,.zip" id="files">
+<div id="toast" role="status" hidden></div>
+<div id="pinNotice" role="status" hidden></div>
+<div id="drop" hidden>松开文件，加入游戏库</div>
+<dialog id="modal"><div class="dialog-inner"><div class="heading"><h2 id="caption"></h2><button class="icon" id="dismiss" title="关闭" aria-label="关闭"></button></div>
+<div id="content"></div><div id="actions"></div></div></dialog>
+</body></html>

@@ -1,0 +1,45 @@
+.shelf{margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+.shelf-head,#shortcuts button,.sym-status,.sym-row{display:flex;align-items:center;justify-content:space-between}
+.shelf h3{font-size:15px;color:#484c45}
+#allApps{font-size:13px;color:#666c61;padding:3px 0}
+#allApps:hover,.external{color:#b34925}
+#shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px -6px 0;gap:3px}
+#shortcuts button{gap:7px;padding:6px 0 5px;flex-direction:column;border-radius:12px;font-size:13px;color:#464c42}
+#shortcuts button:hover{background:#e7e8e0}
+#shortcuts button:active{transform:translateY(2px)}
+#shortcuts canvas{width:39px;height:39px;filter:drop-shadow(0 2px 1px #18222521)}
+#filters{gap:2px}
+#filters button{padding:7px min(1vw,12px);flex:auto;white-space:nowrap}
+#library .hint{font-size:12px;letter-spacing:.15px}
+.sym-status,.qq-note,.sym-file,.sym-row{border-radius:11px;margin:10px 0;padding:11px 13px}
+.sym-status{background:#fff1db;color:#8c4814;gap:8px}
+.sym-status.ok{background:#e3f2e9;color:#255f3a}
+.sym-status span,.sym-row code,.qq-note{font-size:12px}
+.sym-note{margin:9px 0}
+.sym-row{width:100%;text-align:left;background:#edeee8;color:#2e402e;font-size:14px;gap:8px;line-height:1.6}
+.sym-row:hover{background:#e1e6d9}
+.external{display:block;width:fit-content;margin:8px 0;text-decoration:underline;text-underline-offset:3px}
+.qq-note,.sym-file{background:#f1f1eb;color:#5c6259}
+.sym-file{font-weight:600}
+.sym-apps{max-height:42vh;overflow-y:auto}
+.sym-apps:empty{display:none}
+.sym-wait{padding:16px 0}
+@media(max-height:875px){
+  #desktopPrefs{margin-top:18px;padding-top:14px}
+  .shelf{margin-top:18px;padding-top:12px}
+  #shortcuts{margin-top:6px}
+  #shortcuts canvas{width:34px;height:34px}
+  .keys{padding-top:13px}
+  .keys h3{padding-top:14px;margin-bottom:8px}
+  .keys>div{margin-top:7px}
+}
+@media(max-height:755px) and (min-width:921px){
+  #desktopPrefs p{display:none}
+  .shelf{margin-top:13px;padding-top:10px}
+  .keys kbd{height:21px}
+}
+@media(max-width:920px){
+  #filters button{padding-inline:8px}
+  .shelf{margin-top:14px;padding-top:10px}
+  #shortcuts{margin-top:4px}
+}

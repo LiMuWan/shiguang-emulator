@@ -1,0 +1,579 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 K21 · 开发手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif;color:#202621;background:#fbfaf7}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:7%;padding:0 5% 70px}
+aside{align-self:start;position:sticky;top:0;padding-top:38px}nav a{display:block;color:#343c37;text-decoration:none;font-weight:bold;padding:8px 0;font-size:15px}
+.brand{font-size:25px;font-weight:bold;letter-spacing:-1px;padding:0 0 14px;border-bottom:2px solid #222;margin:16px 0}b{color:#cc460c;font:14px Consolas,monospace;margin-right:12px}
+h1{font-size:32px;line-height:1.35;letter-spacing:-.5px;margin:0 0 28px}h2{margin:36px 0 12px;border-top:1px solid #d6d6d1;padding-top:17px;font-size:22px}h3{margin:24px 0 12px}
+a{color:#065f5d;text-underline-offset:4px}a:hover,a:focus{color:#c33a0a}
+section{padding-top:56px;overflow-wrap:anywhere}section+section{margin-top:65px;border-top:4px solid #232c27}
+section:target h1{color:#ad3c0c}
+code,pre{font:14px/1.7 Consolas,monospace}code{padding:1px 4px;background:#e9eee8;border-radius:4px}pre{background:#172521;color:#fff;padding:18px;overflow:auto;border-radius:8px}pre code{background:none;padding:0}
+table{font-size:14px;width:100%;border-collapse:collapse;line-height:1.7}td,th{border:1px solid #d6d8d1;padding:10px;vertical-align:top}th{background:#e6ece5;text-align:left}td:first-child{min-width:7em}
+.table{max-width:100%;overflow:auto}li{margin:8px 0}ul,ol{padding-left:22px}img{max-width:100%}p{margin:12px 0}.num{font:bold 14px Consolas;color:#ae3d0c;margin:0 0 14px}
+@media(max-width:850px){main{display:block}aside{position:relative;padding-top:15px}nav{display:grid;grid-template-columns:1fr 1fr}h1{font-size:26px}table{min-width:570px}section{padding-top:25px}}
+@media print{main{display:block}aside{display:none}section{break-before:page}pre{white-space:pre-wrap}tr,img{break-inside:avoid}table{font-size:10pt}}
+</style></head><body><main><aside><a href="index.html">← 项目首页</a><div class="brand">拾光　K21</div><nav><a href="#intro"><b>01</b>总览</a><a href="#process"><b>02</b>打样与验收</a><a href="#preview"><b>03</b>交互样机</a><a href="#body"><b>04</b>结构与尺寸</a><a href="#keypad"><b>05</b>按键子板</a><a href="#mainboard"><b>06</b>主板及供电</a><a href="#android"><b>07</b>安卓系统</a><a href="#retro"><b>08</b>怀旧游戏</a></nav></aside><div><section id="intro"><div class="num">01　/　总览</div><h1>拾光 K21　直板按键手机工程原型</h1>
+<p>用浏览器打开<a href="index.html">项目导航</a> 或直接<a href="preview/index.html">体验离线样机</a>。<a href="android/out/K21-debug.apk">安卓测试 APK</a> 支持 Android 8.0 及以上版本，先当普通应用试用。设计目标是标准版多亲 F22 同档屏幕、21 枚独立实体键、轻量应用与老游戏。</p>
+<h2>现在可以操作</h2>
+<ul>
+<li>电脑按 2、1、Enter 玩贪吃蛇。按 4、2 测方向键和数字组合。网页是外观与操作演示。</li>
+<li>安卓桌面按 2、4，选择第一项玩原创 MRP 九宫灯，按 1、5、8 可全亮。按 4、2 看按键测试。按 3 调系统相机。安卓功能需设备已有相机、拨号、设置等系统应用。测试包已构建和验签，尚未上机。</li>
+<li>Java ME 先装 <a href="https://github.com/nikita36078/J2ME-Loader/releases/tag/1.9.1">J2ME Loader</a>，开启按键手机模式，再导入 <a href="retro/midlet/KeyLab.jar">KeyLab.jar</a>。两款自制 MRP 可由内置子集运行，第三方 MRP 仍需授权完整运行时。冒泡社区仅官网入口，未复原历史服务。</li>
+<li><a href="#keypad">键盘图与打样说明</a> 给出唯一有布线的样板。<a href="hardware/mechanical/K21-dimensions.svg">A4 试握图</a> 及 <a href="hardware/mechanical/K21-grip.step">STEP</a> 为固定键帽试握模型。</li>
+</ul>
+<h2>尚未完成的部分</h2>
+<p><a href="#mainboard">主板</a> 是接口及摆位稿，未完成主板布线、尾插小板、电源细化、机壳内腔及电池验证。不可将主板或接口图交厂生产。屏幕首选目标为 2.8 英寸 480×640，试装候选图纸为 2.83 英寸。默认按中国大陆单卡 4G 设计，运营商语音待验。安卓<a href="#android">产品合并配置</a> 依赖移远 BSP，不能作为刷机包。</p>
+<p>从开发板、打样到试产见<a href="#process">工程流程</a>、<a href="tests/acceptance.csv">验收清单</a>。帧时间、输入延迟和手感都是实物指标，当前只有软件与几何检查结果。</p>
+<h2>工程索引</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#preview">preview</a></td>
+<td>离线网页、外观图和 Chrome 回归检查</td>
+</tr>
+<tr>
+<td><a href="android/build.py">android</a></td>
+<td>可编译的轻桌面、秒表、测键、贪吃蛇和系统应用入口</td>
+</tr>
+<tr>
+<td><a href="#retro">retro</a></td>
+<td>两种 MRP 执行路径、Java ME 诊断包、按键及接收端适配、验证截图</td>
+</tr>
+<tr>
+<td><a href="#keypad">hardware/keypad</a></td>
+<td>双层 PCB、原理图、BOM、贴片表、校验、Gerber 和钻孔</td>
+</tr>
+<tr>
+<td><a href="#mainboard">hardware/mainboard</a></td>
+<td>选用引脚与功能网络、电源和信号要求、<a href="hardware/mainboard/candidates.csv">候选物料</a></td>
+</tr>
+<tr>
+<td><a href="#body">hardware/mechanical</a></td>
+<td>试握块 STEP、STL、尺寸及几何验证</td>
+</tr>
+<tr>
+<td><a href="#android">system</a></td>
+<td>输入设备树、Android 键位、产品构建片段和移植步骤</td>
+</tr>
+<tr>
+<td><a href="tests/acceptance.csv">tests</a></td>
+<td>验收表、网表核对、光电与帧时统计</td>
+</tr>
+</tbody>
+</table></div>
+<h3>重跑基础检查</h3>
+<p>在根目录使用 Python 3.12 和可从 PATH 调用的 JDK 17+。工具版本及可选依赖见各模块说明。</p>
+<pre><code class="language-powershell">python tests/verify.py
+python tests/latency.py selftest
+python android/build.py --test-only
+python retro/test.py --apk android/out/K21-debug.apk
+python preview/verify.py
+python hardware/keypad/check.py --cli kicad-cli
+</code></pre>
+<p>本工程不含第三方商业游戏、厂商固件、运营账号及私钥。若将测试包用于产品，须独立审查权限、依赖、授权、升级和产品签名。</p></section><section id="process"><div class="num">02　/　打样与验收</div><h1>从桌面验证到可通话样机</h1>
+<h2>建议先买什么</h2>
+<p>先签定能拿到对应 Android BSP、屏摄参考板和 VoLTE 支持的开发套件，再决定是否下主板。若暂时只做个人样机，先用已有的安卓手机试桌面，配 1∶1 纸样与 3D 打印试握块，成本和改版风险都低。标准 F22 缺少后摄，直接改装原机摄像头还会遇到未引出的摄像头总线、供电、驱动和机壳问题，不把原机当可直接加摄像头的底板。</p>
+<p><strong>建议的首轮物料</strong>　1 套模组开发板与配套供电、调试转接和天线，1 套原厂已点亮的屏与摄像头，2 块候选小屏，3 块键板，70 颗开关（63 颗装板、7 颗留作分选），3 根匹配实物的排线，1 套 1.8 V TCA6424A 验证板，1 套受控电池模拟与负载测量设备。开发板 GPIO 及 I²C 电平须先核实。此为建议数量，未采购、未对外联系。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>操作</th>
+<th>继续条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0　桌面体验</td>
+<td>打开离线样机。按 2、1、Enter 试玩。打开安卓测试桌面，先保持原系统桌面和返回路径</td>
+<td>菜单、拨号、拍照返回、旧程序导入与工具的焦点和键位符合习惯</td>
+</tr>
+<tr>
+<td>1　键感</td>
+<td>按比例打印键面，试握模型检查大拇指够不够得到四角。复核开关实物、焊盘、压柱和 FPC 后打按键子板</td>
+<td>逐键短路/通断正常，四角按压不卡，组合键与快重复无串键</td>
+</tr>
+<tr>
+<td>2　开发板</td>
+<td>先用原配屏与摄像头运行厂商原系统，建立冷启动、待机、通话、蓝牙、拍照和温升基线。随后单独换目标屏、触摸、键板</td>
+<td>已验证 SIM 和 VoLTE 双向呼叫、屏幕时序、拍照保存、游戏启动以及 32 位 ABI 需求。任一关键能力缺失则换料或补齐 BSP</td>
+</tr>
+<tr>
+<td>3　电源验证</td>
+<td>用独立评估板和电池模拟器。核对 Type-C 正反插、非 PD 源、5 V 合同、弱源、热敏异常、复位、短路保护、低电发射与音频并发</td>
+<td>全过程有波形与热像，源限流、电池限制、模组电压均满足，断电和复位默认安全。完成评审再进入电池样机</td>
+</tr>
+<tr>
+<td>4　主板详设</td>
+<td>从接口图补 U1 全封装、每个地焊盘与外围原理图、屏摄真实 FPC、连接器、尾插、稳压充电、音频、天线、调试点。同步做壳体内腔、散热和电池叠层</td>
+<td>供应商审图、板厂叠层和阻抗确认、主板 ERC、DRC、原理图同步、DFM、结构干涉和充电安全复核全通过后再输出主板生产资料</td>
+</tr>
+<tr>
+<td>5　工程样机 EVT</td>
+<td>首板断电查短路、X 光、分轨限流、测上电顺序与串口，再开机点屏、加载按键、通话、拍照、连接无线、运行游戏</td>
+<td>交付可复现实验记录、问题清单、恢复镜像和验收表。基础通信与输入稳定后再组装整机</td>
+</tr>
+<tr>
+<td>6　设计验证 DVT</td>
+<td>实测电池寿命、皮肤接触温升、跌落、ESD、键寿命、天线手握衰减及待机。游戏过程中接电话、拍照返回、长时间连按、存储接近满载时复测</td>
+<td>每一项按场景独立计分并保留原始记录。重大故障关闭，再冻结硬件与系统</td>
+</tr>
+<tr>
+<td>7　试产 PVT</td>
+<td>如需上市，按实际市场让检测机构确认整机射频、电磁兼容、安全、人体暴露、入网及电池运输适用要求。建立工厂按键夹具、通话音频、充电、相机及升级抽检</td>
+<td>合规及试产验证后才放行。模组证书、桌面软件测试和键盘合格均不能替代整机检测</td>
+</tr>
+</tbody>
+</table></div>
+<h2>发给供应商的核对清单</h2>
+<p><strong>模组</strong>　SC668S-CN 4+64 可交付订货码及生命周期、最小采购量和样板报价。需要匹配的 Android 13 系统构建环境、可编译 BSP、可恢复固件、参考板原理图、LGA 焊盘与叠层、引脚复用表、OTA 签名方案和安全维护周期。核实该版本的语音、IMS、短信、双 ABI、低分辨率 DSI、外置电量计/充电驱动及 USB2-only 支持。列出已验证的国内 SIM/网络清单。</p>
+<p><strong>屏和摄像头</strong>　同机测得的 F22 可视区、目标 480×640、60 Hz，屏厂提供可视区偏移、排线/连接器配对件、初始化序列、复位时序、电压及背光规格，触控贴合样片单独确认。摄像头厂提供 500 万像素定焦后摄尺寸、镜头高度、视野角、FPC、供电、调校库、BSP 已验证版本及样张。</p>
+<p><strong>结构与键板</strong>　活动键帽导向、防呆装配、独立回弹、5 号定位突起、导光或无背光选项、支架刚度、按压曲线、寿命、排线弯折和焊接端方向。用实物分选的压力和抖动曲线确定最终细节。首版无按键背光。</p>
+<p><strong>费用口径</strong>　先分别询问开发板、BSP 支持、屏摄适配、定制 FPC、板材与贴装、测试夹具、壳样、天线调谐、应用许可和适用检测的一次性费用。按 1、10、100、1000 台分开报价。单机完全成本 = BOM + 贴装与测试 + 损耗与返工 + 单台授权 + 固定投入 / 合格交付数量。未拿到供应商报价，不用零售手机价格倒推。</p>
+<h2>怎样定义“很跟手”</h2>
+<p><strong>以下是首轮目标，当前没有样机数据。</strong> 60 Hz 的一帧约 16.67 ms。响应包括触点、抖动、扩展器中断、内核派发、应用、合成、屏幕扫描与像素响应。现场以接点到首个可见像素变化为准，不能由 APK 大小、CPU 规格或电脑网页速度推算。</p>
+<ol>
+<li>先用 10 ms 独立消抖。按住一个方向，另一个方向与 5 交替点按。单键目标 8 Hz、逐键 1,000 次，无漏报、重报、虚键和松手滞留。对新件与寿命件分别记录回跳及用户误触。系统拦截的电话、挂断和电源键单独验证，勿在真实电话场景自动按接听键。</li>
+<li>进入安卓桌面 4 → 2，使用普通数字键。按下后右上角色块变深，全部松开变浅。页面中的“事件到应用”只计 Android 事件时间戳到应用接收的差值，单位毫秒。单键光电测试每次从完全释放开始。组合键请改看计数和游戏诊断。</li>
+<li>以同一台仪器记录第一次触点闭合和光电探头跨越亮度变化 50% 的时间。至少 1,000 次，接点到可见变化目标 P95 ≤ 50 ms、P99 ≤ 80 ms，且漏报和重复为 0。每次尝试均填一行，包括失效项。240 fps 同画面高速摄影可作约 4.17 ms/帧的粗筛。</li>
+<li>复制 <a href="tests/optical-template.csv">光电测量表头</a> 到自己的记录文件，id 唯一，contact_us 与 pixel_us 为同一时基的整数微秒，成功 status 填 ok，其余如 missing、double 按错误计。根目录运行 <code>python tests/latency.py optical 实测.csv</code>。只有完整记录才有意义，另向夹具核对总试验次数。</li>
+<li>以 <code>adb shell dumpsys gfxinfo cn.shiguang.k21 framestats</code> 获取近期应用帧，保存为 UTF-8 文本，运行 <code>python tests/latency.py frames 帧记录.txt</code>。脚本按列名提取 Flags=0 时 FrameCompleted 与 IntendedVsync 的差，报告超时计数。它不能测实际亮屏时刻或完整系统帧率。连续滚动场景目标 P95 ≤ 16.7 ms，无大于 100 ms 的长帧，出现异常再查 Perfetto。见 <a href="https://developer.android.com/tools/dumpsys">Android dumpsys</a>。</li>
+<li>在正常电量、低电、充电、蓝牙音频、Wi-Fi 下载、来电返回、热机 30 分钟和存储剩余约 10% 等条件分别复测。同一台机在每组内分别取分位数，分开记录冷启动、菜单导航和游戏反应。原作锁帧的游戏保留原节奏，重点核对按键、声音同步、暂停和恢复。</li>
+</ol>
+<p><a href="tests/acceptance.csv">验收表</a> 包含待测项目。测试工具自检只用合成输入。为让结果可复查，归档 PCB 版本、固件哈希、APK 哈希、仪器、温度、电量、游戏版本、原始波形和未通过的尝试。</p></section><section id="preview"><div class="num">03　/　交互样机</div><h1>拾光 K21 交互样机</h1>
+<p>在电脑上双击 <a href="preview/index.html">index.html</a> 即可离线体验。可点击手机屏幕和实体键，切换米白、石墨黑、雾松绿三种配色，查看机身正面、背面和底部。单独复制此 HTML 文件也能使用。</p>
+<h2>试玩</h2>
+<ul>
+<li>桌面按 1 到 6 依次进入拨号、游戏、相机、工具、应用、设置。方向键移动，Enter 或空格确认，Q 为左软键，Esc 或退格键返回，C 为接听，End 或 X 为红色结束键。</li>
+<li>按 2、1 进入原创贪吃蛇，按 Enter 或 5 开始和暂停。用方向键或 2、4、6、8 转弯。吃到一个橙色果实得 10 分，碰墙或撞到自己即结束。</li>
+<li>按 4、2 进入按键测试，点击“清零”后按住方向键和数字键。右侧显示累计次数及同时按键峰值，Esc 退出。电脑键盘矩阵、浏览器和系统快捷键都会影响结果。</li>
+<li>秒表按 Enter 启停、0 归零。日历用左右键换月、上下键换年，按 OK 回到本月。相机按 OK 在内置画面和样片之间切换。</li>
+</ul>
+<h2>适用范围</h2>
+<p>此网页用于评审造型、拇指动线和按键交互。它与工程内的安卓桌面 APK 共享主菜单顺序，壁纸、焦点初值、子菜单和部分软键行为有所不同。网页不记录真实硬件扫描时间，不发起电话、访问网络、读取相机或保存照片。MRP、Java ME 和冒泡社区是兼容性说明页。游戏最高分及按键记录仅在本页面保留。</p>
+<p>样机用 54 × 139 mm 机身和 43.2 × 57.6 mm 显示区，按 <a href="https://www.vislcd.com/wp-content/uploads/2026/07/vis280kb-n150b0-lcmmipi.pdf">VISLCD 候选屏图纸</a> 绘制。按键采用 <a href="hardware/keypad/keymap.csv">键板中心坐标</a>。正背、底视图展示概念外观，机械尺寸请看 <a href="#body">试握模型</a>。</p>
+<h2>回归验证</h2>
+<p>网页运行无需安装 Python。重新测试时可用装有 Chrome 和 Python Playwright 的电脑运行以下命令。</p>
+<pre><code class="language-powershell">python verify.py
+python verify.py --capture
+</code></pre>
+<p>带 --capture 时会重写 <a href="preview/K21.png">界面截图</a> 与 <a href="preview/K21-models.png">三种配色展示</a>。配色展示使用预设的游戏场景。测试会检查页面是否访问网络、7 种视口宽高下的 21 个按键命中位置、四键组合、所有菜单入口、贪吃蛇得分和暂停重开、外观切换以及浏览器脚本异常。</p></section><section id="body"><div class="num">04　/　结构与尺寸</div><h1>拾光 K21 一体式试握模型</h1>
+<p>先用 <a href="hardware/mechanical/K21-dimensions.svg">A4 等比图</a> 核对尺寸。需要试握时，将 <a href="hardware/mechanical/K21-grip.stl">K21-grip.stl</a> 以毫米单位、100% 比例导入切片软件，确认包络 <strong>54 × 139 × 15.8 mm</strong>。需要在 CAD 软件中测量或调整细节时，可使用 <a href="hardware/mechanical/K21-grip.step">STEP 单实体</a>。</p>
+<p><strong>使用范围</strong>　模型用于评估单手握持、机身厚度、拇指覆盖和触觉定位。21 枚键帽与机身连为一体，按键不可活动。屏幕、听筒、扬声器、麦克风、镜头和 USB Type-C 都是浅凹的定位特征。模型内部为实心，无安装腔体、卡扣或元器件。不能用它验证按压力、回弹、实际插拔、散热、天线和整机装配。</p>
+<h2>建议试握方式</h2>
+<ol>
+<li>用浏览器打开尺寸图，选择 A4 横向、实际大小、无页眉页脚。量左下角标尺，确认长度为 50 mm。</li>
+<li>切片时让后盖平面朝下，屏幕朝上。首轮可试用 0.12 至 0.16 mm 层高，留意背部镜头浅凹与底部孔位的跨桥预览。若打印机对小间隙处理不稳，优先优化切片和首层，保持尺寸不缩放。</li>
+<li>试握时左右手各做一轮。用拇指从确认键滑到四个方向，再按 1、3、7、9、0，闭眼回到 5 号定位凸条。记录误触相邻键、需挪动握姿及够不到的位置。固定键帽只评估间距和触达，活动件手感应在装有开关的键板上另测。</li>
+</ol>
+<h2>几何基准</h2>
+<ul>
+<li>设计图的原点在机身正视左上角，X 向右、Y 向下。STEP 中 X 向右、Y 从底部向上、Z 从后盖朝屏幕。转换关系为 X = 图中 X，Y = 139 − 图中 Y。后盖平面 Z = 0，机身正面 Z = 14.5，最高键帽 Z = 15.8。</li>
+<li><a href="hardware/keypad/keymap.csv">键板坐标</a> 与机身偏移 (+2, +72) mm。数字区横距 16、纵距 9。数字键帽 14.7 × 7.3，5 号键加 0.25 高定位条。确认键直径 8.7，四方向键各占 84° 的圆环扇区，外径 18.8、内径 10。功能键帽 12.6 × 8.1。单位均为毫米。</li>
+<li>屏幕浅槽左上角 (5.4, 6.7)，大小 43.2 × 57.6 mm，深 0.45 mm，用来表示显示范围。按 <a href="https://www.vislcd.com/wp-content/uploads/2026/07/vis280kb-n150b0-lcmmipi.pdf">VISLCD 的 VIS280KB-N150B0 单型号图纸</a>，候选模组为 2.83 英寸，外形 47.4 ± 0.15 × 66.35 ± 0.2 × 1.97 ± 0.1 mm。它属于 2.8 英寸级。需要严格 2.800 英寸时要重新选型。开窗余量、盖板、显示区偏移和排线弯折待实物与供应商最新图核实。</li>
+<li>背面镜头环直径 12.9 mm，按背视图从左上角量得中心 (12.35, 13.25)。底部定位槽 9.6 × 3.6 mm，深 4 mm，中心距后盖 7.25 mm。两者均为造型假设，需按实际器件重新设计。图中标字不刻入模型。</li>
+<li>当前设计将 15.8 mm 用作机身含按键的最大总厚度。内部电池、PCB、扬声器、摄像头及热扩散件的空间分配尚待叠层校核。</li>
+</ul>
+<h2>数字验证</h2>
+<p><a href="hardware/mechanical/verification.json">验证报告</a> 由脚本生成。Open CASCADE 回读 STEP 时检查单实体有效性、尺寸和体积。STL 回读检查闭合性、面方向、尺寸、欧拉特征数及体积差。脚本还把 21 个直径 0.9 mm 的虚拟探针放在键板开关中心，检查是否全部落入相应键帽，然后计算 210 对键帽间距。当前最小名义间隙约 0.561 mm，位于相邻方向键之间。该间隙未计入打印公差与活动件偏移。</p>
+<h2>重新生成</h2>
+<p>在此目录使用 Python 3.12，保留相邻的 keypad 文件夹。以下命令会更新 STEP、STL、SVG 与验证报告。</p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python build.py
+</code></pre>
+<p>生成程序由 <a href="hardware/mechanical/build.py">build.py</a> 和 <a href="hardware/mechanical/drawing.py">drawing.py</a> 组成。请保留 Python 的断言检查。</p></section><section id="keypad"><div class="num">05　/　按键子板</div><h1>KP21 A 版按键子板</h1>
+<p>这块板把 21 个常开开关各接到独立输入。按住“上”和“右”时再点数字 5，三条线可以同时拉低。方向组合键不会因行列复用而多出一个虚假按键。Android 和游戏是否都能收到这三键，还要分别测驱动、系统按键拦截和游戏运行环境。</p>
+<p><strong>当前状态</strong>　已完成双层板布线、核对网表、导出工程样板生产文件。未下单、焊接或装机。此目录只包含按键子板。接入手机还需要主板侧的 TCA6424A、上拉和中断电路，以及按实际叠层确定的柔性排线、键帽组件和背托。</p>
+<h2>看图与文件</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>想检查什么</th>
+<th>对应文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>键帽位置、铜层和排线编号</td>
+<td><a href="hardware/keypad/layout.svg">配线总图</a></td>
+</tr>
+<tr>
+<td>试按、核对开关位置</td>
+<td><a href="hardware/keypad/print-1to1.svg">A4 实尺寸图</a>，打印选 100% 或实际大小，用尺确认校验线为 50 mm</td>
+</tr>
+<tr>
+<td>原理图</td>
+<td><a href="hardware/keypad/keypad.svg">可缩放的原理图</a></td>
+</tr>
+<tr>
+<td>修改电路</td>
+<td>用 KiCad 9 打开 <a href="hardware/keypad/keypad.kicad_pro">工程</a>，同目录保留两份库表、Keys.kicad_sym 与 Keys.pretty</td>
+</tr>
+<tr>
+<td>采购、接线、贴装</td>
+<td><a href="hardware/keypad/bom.csv">BOM</a> · <a href="hardware/keypad/keymap.csv">键位及引脚</a> · <a href="hardware/keypad/placement.csv">开关坐标</a></td>
+</tr>
+<tr>
+<td>样板工艺复核</td>
+<td><a href="hardware/keypad/keypad-EVT-A.zip">Gerber、钻孔、作业参数</a>，仅适用于这一块子板</td>
+</tr>
+<tr>
+<td>已执行的检查</td>
+<td><a href="hardware/keypad/erc.rpt">电气规则</a> · <a href="hardware/keypad/drc.rpt">布线及原理图同步</a> · <a href="hardware/keypad/geometry.json">几何自检</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>开关和手感</h2>
+<ol>
+<li><strong>开关</strong>　21 颗同型号 ALPS Alpine SKRPAKE010。器件标称顶按力 1.0 N、行程 0.15 mm、本体 4.2 × 3.2 × 2.5 mm。参考规格的动作力公差为 ±0.5 N，不能把标称 1.0 N 当成每个键的实测手感。首板建议分选 4 个方向键，试验目标为装配后各方向触发力最大差 ≤0.2 N。若出现偏按、误触或回弹慢，先去掉面盖复测，区分开关和导向结构的问题。</li>
+<li><strong>按键形状</strong>　数字区横向节距 16 mm、纵向 9 mm。数字键面 14.7 × 7.3 mm，圆角 1.8 mm。5 号键中心往下 2.3 mm 处保留 2.9 × 0.85 mm 的定位凸条。四个功能键各 12.6 × 8.1 mm，圆角 2.2 mm。确认键直径 8.7 mm，四方向各为 84° 的独立扇环，内外半径 5.0 和 9.4 mm，开关中心距确认键中心 7 mm。</li>
+<li><strong>防卡键</strong>　试模先用独立键帽和有弹性的回位连接，按柱居中，板背有平整绝缘支撑。大数字键两侧都要导向，避免单端下压时歪斜。自然放置时不能持续压下推杆。参考规格允许的开关行程范围为 0.05 至 0.35 mm。先量开关、贴装、键帽及面壳的实物高度，再决定导向间隙与硬限位，不能直接把 0.15 mm 用作面盖开孔或总行程。板上没有定位螺孔，机械固定与排线压紧要在中框设计时落实。</li>
+<li><strong>寿命和去抖</strong>　原厂的一百万次是按规定负载、速度和压力测得的器件试验条件。参考规格列出的通断抖动上限为新件 10 ms、寿命试验后 20 ms。建议逐键确认稳定和恢复，每键独立计时。需在不同频率下测双报、漏报和按下至画面变化的延迟。纸样只能体验布局。</li>
+</ol>
+<p>资料见 <a href="https://tech.alpsalpine.com/c/products/detail/SKRPAKE010/">ALPS Alpine 中文产品页和焊盘图</a>、<a href="https://www.mouser.com/datasheet/2/15/product_spec_skrpake010_e147337c5f-3074299.pdf">KRP-740 参考规格第 6.4、7、9.1、10 及 C 节</a> 和 <a href="https://www.lcsc.com/product-detail/Tactile-Switches_ALPSALPINE-SKRPAKE010_C19724062.html">立创料号 C19724062</a>。采购前复核最新交付规格和库存。</p>
+<h2>排线与板厂复核</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>本版定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准</td>
+<td>面向按键一侧，板左上角为 (0, 0)，向右、向下为正，机身位置为板坐标加 (2, 72) mm</td>
+</tr>
+<tr>
+<td>板材及外形</td>
+<td>双层 FR-4，0.8 mm，双面 35 µm 铜，外形沿 Edge.Cuts 中心线 50 × 61 mm。作业文件的 50.05 × 61.05 mm 包含外形线宽</td>
+</tr>
+<tr>
+<td>铜和过孔</td>
+<td>信号线 0.20 mm，共地干线 0.30 mm，45 颗金属化过孔外径 0.60 mm、钻径 0.30 mm，双面盖油。背面没有器件或阻焊开窗</td>
+</tr>
+<tr>
+<td>开关焊盘</td>
+<td>元件面左上 1 脚、右上 2 脚同接信号。左下 3 脚、右下 4 脚同接地。焊盘 1.05 × 0.65 mm，中心相对开关中心 X 为 ±2.075、Y 为 ±1.075 mm。原理图 2、4 脚分别叠放在 1、3 脚</td>
+</tr>
+<tr>
+<td>J1</td>
+<td>上侧 24 个直焊焊盘，节距 1.00 mm，每个 0.60 × 2.00 mm，中心 Y=1.60，X 从 13.50 递增至 36.50 mm。圆点标出 1 脚，J1 无锡膏层开口</td>
+</tr>
+<tr>
+<td>接线</td>
+<td>J1 第 1、13、24 脚均为 GND。第 2 至 12 脚对应 K01 至 K11，第 14 至 23 脚对应 K12 至 K21。引到主板 P00 至 P07、P10 至 P17、P20 至 P24</td>
+</tr>
+<tr>
+<td>电平</td>
+<td>主板对 21 路输入分别用 22 kΩ 拉至 1.8 V。闭合单键上拉电流约 82 µA，21 键同时闭合约 1.72 mA，未计主板其他负载。J1 无供电脚</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>J1 采用定制软排线直接焊接。</strong> 首次电测可逐线手焊，并固定线束做应力释放。整机打样前把两块板的装配面、首脚位置、弯折路径、裸铜端宽度和焊接工艺交给排线厂确认，避免从背面看图时接反。贴片厂使用坐标前要转换原点与 Y 方向，按实物卷带确认旋转和首件。板上没有拼板工艺边、光学定位点或键盘背光。</p>
+<h2>实物验收建议</h2>
+<ol>
+<li>先断电核对 1、13、24 脚相通。释放所有按键后，每路 K 对地均应断开。逐键按下时只有该路导通。先测裸板，再装键帽复测。</li>
+<li>主板将相关端口配置为输入后，读取三个端口的原始电平。按住上、右和 5 键，预期 P04、P07、P16 同时为低。其余已用位应保持高。交换按下和松开顺序，每次只改变对应位。</li>
+<li>对四个方向、确认、5 号键分别做中心和偏边按压，连按、长按后马上轻点另一键。记录力值、触点抖动时间、事件个数及松手后是否回位。每个关键键先跑 1,000 次重复操作，记录异常和样本量。这是试验建议，尚无实测数据。</li>
+<li>带壳在无线传输、蓝牙音频和充电工况下重复组合键试验。若增加误触，检查地线、排线与天线位置，再决定是否在主板侧调整滤波及抗静电保护。</li>
+</ol>
+<h2>复验和重建</h2>
+<p>使用 Python 3.12 与 KiCad CLI 9.0.6。在本目录执行下列命令。若命令行找不到 KiCad，可在命令后追加 <code>--cli "kicad-cli.exe 的绝对路径"</code>。</p>
+<pre><code class="language-powershell">python check.py
+python check.py --export
+</code></pre>
+<p>第一条命令重跑 ERC、DRC、原理图同步检查，并将 KiCad 导出的全部网络与按键定义逐脚对比。第二条还会复核钻孔坐标、阻焊及锡膏开窗数量，并覆盖原理图 SVG 和样板压缩包。默认字体为微软雅黑，其他平台可通过 <code>--font</code> 指定本机中文字体。生成器内的几何检查针对代码定义的直角走线，手工改板后以 KiCad 的实际检查结果为准。</p>
+<p>如需从代码重建，先保存所有手工修改。执行 <code>python board.py</code> 会覆盖电路、元件库、工程配置、表格和装配图，再执行 <code>python check.py --export</code> 更新导出件。当前一版的 KiCad ERC、DRC、原理图同步检查均为零问题，另已比对 22 个网络、108 个焊盘和 45 个钻孔。检查不覆盖排线实物、按键力度、抗干扰、整机热设计与显示延迟。</p></section><section id="mainboard"><div class="num">06　/　主板及供电</div><h1>拾光 K21 主板 A0　接口审查稿</h1>
+<p><strong>本版禁止直接投板和接锂电池。</strong> <a href="hardware/mainboard/carrier.kicad_pro">KiCad 工程</a> 含可编辑的<a href="hardware/mainboard/carrier.svg">接口原理图</a>、<a href="hardware/mainboard/connections.csv">功能网络表</a>和<a href="hardware/mainboard/plan.svg">双面摆位草案</a>。已把 U1 选用信号、U2、排线、接口、独立上拉、部分去耦及电源功能块接成 90 个网络。KiCad 的 <a href="hardware/mainboard/erc.rpt">ERC</a> 核对本图符号间连接，功能块端口是无源抽象，不能据此确认电源方向、元件耐压、射频或工作时序。carrier.kicad_pcb 仅有六层板框和区域标记，尚缺正式封装、全部地焊盘、器件布置和铜线。<strong>只有独立按键子板有 Gerber。</strong></p>
+<h2>01　计算、通话与接口</h2>
+<p>以中国大陆使用、单 Nano-SIM、4G 通话与短信为首轮假设。主选 <a href="https://www.quectel.com.cn/wp-content/uploads/2023/09/Quectel_SC668S%E7%B3%BB%E5%88%97_%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97%E4%BA%A7%E5%93%81%E8%A7%84%E6%A0%BC%E4%B9%A6_V1.5.pdf">移远 SC668S-CN 规格书</a> 中的 4 GB LPDDR4X + 64 GB eMMC、Android 13 版本。QCM6125 及 Adreno 610，双频 Wi-Fi、蓝牙 5.0，LTE-FDD B1/3/5/8 与 LTE-TDD B34/38/39/40/41。模组尺寸 43 × 44 × 2.85 mm。须先问厂商具体订货码、生命周期、开发板、IMS、VoLTE、语音固件与运营商适配。能上 LTE 数据网不等于可以接打电话。</p>
+<p>本版依据 <a href="https://device.report/m/e09ccd6a37ad750d219523b2ce863b9184a98ad529f33e2bee1743d2d50d05aa_optim.pdf">SC668S Series Hardware Design 公开手册</a> 的分接口表起草。冻结设计前须逐点对照该批次的原厂受控图纸、焊盘库、参考电路及 BSP 复用表，尤其核对 36–38、41/42 和地焊盘。图中 GND_ALL 合并表示所有应接地焊盘，不存在同名实体引脚。未列出的保留脚、启动配置及调试口须按原厂定义单独补齐。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>U1 选用引脚</th>
+<th>实施约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立键盘</td>
+<td>246、245、199</td>
+<td>QUP0 SE0 改作 I²C00，GPIO2 收低有效中断。GPIO0/1/2 不能同时给串口</td>
+</tr>
+<tr>
+<td>电源控制</td>
+<td>61、60、59、58</td>
+<td>QUP1 SE0 改作 I²C10，GPIO24/25 收充电与 PD 中断。每个外设复核电平、掉电反灌、上拉电压和地址</td>
+</tr>
+<tr>
+<td>侧面电源</td>
+<td>39</td>
+<td>独立瞬时键经 1 kΩ 及防静电保护，参考原厂开机时序。与红色结束键分离</td>
+</tr>
+<tr>
+<td>LCD</td>
+<td>115–120、126、127、152</td>
+<td>时钟与两路数据、TE、复位、背光 PWM。实际 lane 数及初始化表待面板厂确认，驱动需能产生目标低像素时钟</td>
+</tr>
+<tr>
+<td>触摸</td>
+<td>138、139、140、206</td>
+<td>TP_RST、TP_INT、TP_SCL、TP_SDA。1.8 V 逻辑，复位线上电期间无外加上拉。需独立匹配触控贴合件</td>
+</tr>
+<tr>
+<td>后摄</td>
+<td>88–93、99、74、73、75、76</td>
+<td>CSI1 两路、主时钟、复位、休眠及专用相机 I²C。优先使用该版本 HAL 已调通的小型 500 万像素定焦后摄。外形目标 ≤9 × 9 mm</td>
+</tr>
+<tr>
+<td>音频</td>
+<td>44/45、52/53、54/55</td>
+<td>差分主麦、听筒、扬声器。按交付版 4.15 节实际电路补滤波、负载与 ESD。差分负端禁止当机壳地</td>
+</tr>
+<tr>
+<td>SIM1</td>
+<td>141–144</td>
+<td>VCC、DATA、CLK、RST，DATA 上拉 10 kΩ。靠卡座核算信号串阻、滤波及低容 TVS。本版冷插，145 检测脚按厂商规定处理</td>
+</tr>
+<tr>
+<td>天线</td>
+<td>19、149、129</td>
+<td>主集、分集、Wi-Fi/BT，各走 50 Ω，预留 π 匹配及射频测量点，匹配器件待整机调谐</td>
+</tr>
+<tr>
+<td>USB 2.0</td>
+<td>32、33、41/42</td>
+<td>D+、D− 和 VBUS 检测。CC 归外部 PD 控制器，模块 223/224 不并接。需厂商确认可切 USB2 device-only，不能同时启用另一套 CC 或 OTG</td>
+</tr>
+</tbody>
+</table></div>
+<h2>02　独立按键与抗卡键</h2>
+<p><a href="hardware/keypad/keymap.csv">按键子板 J1</a> 与 J2 同号一对一连接。1、13、24 是地。其余顺序对应 K01…K21。两块板相对翻转时按导体编号检查，不能仅凭左右位置接线。装配前夹具逐点通断，分别试按中心和边缘。</p>
+<ul>
+<li><a href="https://www.ti.com/lit/ds/symlink/tca6424a.pdf">TCA6424A RGJ</a> 的 1 至 21 脚作为输入，22 至 24 也以 22 kΩ 上拉固定空闲态。ADDR 接地，7 位地址 0x22。VCCI、VCCP 接专用 1.8 V K18，每侧有 100 nF，就近 1 μF 储能。25 和散热焊盘接地。</li>
+<li>P6 由 V38 供电，EN 受 REF18 控制，选择 1.8 V 兼容使能且防反灌的 LDO。9 脚 LDO9A 仅作参考与低负载上拉，不直接给外设供电。复位及中断各用 10 kΩ 上拉，SCL/SDA 初选 2.2 kΩ。按 400 kHz 快速模式上升时间实测总线电容，估算 300 ns / (0.8473 × 2200 Ω) ≈ 161 pF，留余量。</li>
+<li>一个键闭合约 82 μA，21 键同时闭合的上拉总电流约 1.72 mA。独立输入避免无隔离矩阵的串键，手感仍靠键帽回正、开关离散性和支撑刚度。测多键时同时记录 INT、SCL、系统按键状态和画面。驱动及映射见<a href="#android">系统说明</a>。</li>
+<li>侧键直入 PMIC，关机状态下无须依靠 I²C 开机。低功耗时须核查 U2 供电、输入漏电及唤醒后首次状态同步。避免上拉在主控 IO 关电时反向供电。</li>
+</ul>
+<h2>03　显示、相机与板框</h2>
+<p><a href="https://qinphone.com/products/qin-f22?variant=41905292410903">标准版 F22</a> 为 2.8 英寸、480 × 640。候选 <a href="https://www.vislcd.com/wp-content/uploads/2026/07/vis280kb-n150b0-lcmmipi.pdf">VIS280KB-N150B0 图纸</a> 标 2.83 英寸，AA 为 43.2 × 57.6 mm，外廓约 47.4 × 66.35 × 1.97 mm，ST7701SN。与理论 2.800 英寸 4:3 屏的 AA 42.67 × 56.90 mm 有差异。最终以 F22 实机测量为准，若需严格相同，锁定相同可视区的屏并重出开窗、FPC 和初始化表。当前候选是 LCM，触控盖板需另外选配。</p>
+<p>背光图纸为 40 mA、10.8–12.8 V，满亮 LED 功率约 0.43–0.51 W。P7 采用升压恒流，补齐开路保护、软启、屏蔽电感和 PWM 电平匹配。不能直接接 GPIO。60 Hz、RGB888 的有效像素吞吐 442.37 Mbit/s，两路约 221.18 Mbit/s/路，尚需加入消隐、包头与时钟余量。驱动以供应商真实 porch、时序、最小速率为准。确认 TE 方向与视频模式需要，不能从控制芯片型号推断面板初始化命令。</p>
+<p>屏/摄 IO18、LCM28、CAM11、CAM28 分别候选 U1 的 10、11、13、14。实际供电值和先后顺序须与选定屏摄资料比对。若后摄需要 1.2 V，不得直接接 1.1 V，换用匹配的受控电源。按厂商额定总电容分配去耦，核对相机 MCLK、白平衡、暗光噪声和拍照保存。目标只做小型后摄，可不配闪光灯与前摄。</p>
+<p>主板 50 × 65 mm，板左上角在<strong>机身背视图</strong> (2,6) mm，镜头中心 (12.35,13.25)。<a href="hardware/mainboard/plan.svg">摆位图</a> 灰/蓝两组区域是两面投影，KiCad 的 Dwgs.User 和 Cmts.User 可分别查看。忽略配色时用层名区分。屏侧背部布元件须避开玻璃受压区。主板与按键板之间需验证 J2 弯折、屏尾 FPC 和键盘背托。USB-C、主麦、防护和接地固定在待设计的底部尾插小板，用独立柔性互联接主板。壳体 54 × 139 × 15.8 mm 是试握尺寸，后盖、屏堆叠、键帽行程、电芯膨胀、射频净空与尾插加强需做三维干涉检查。无足够空间时先调厚度和板区，保留已验证的键距。</p>
+<p>六层起点为信号与器件 / 整面地 / 低速与电源 / 供电 / 整面地 / 信号与器件，按实际逃线评估 HDI。MIPI 100 Ω 差分，USB 90 Ω 差分，RF 50 Ω 单端，和板厂按材料、铜厚及阻焊反算几何。计入模组内线长、板间软排与连接器，参考平面连续，天线馈线避开开关节点与屏蔽罩边缘。使用原厂 LGA 钢网、地焊盘和过孔设计，回流后做 X 光和短路检查。</p>
+<h2>04　Type-C 受电和电池安全</h2>
+<p>目标为 USB-C 正反插、5 V PD 受电及兼容普通 5 V 充电。<strong>不启用 9 V、12 V、反向供电和 OTG。</strong> P1 至 P7 均为待展开的参考功能块，当前无已验证的电池充电原理图或固件。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>硬件决策</th>
+<th>放行条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J7、P1、P2、A3</td>
+<td><a href="https://www.st.com/resource/en/datasheet/stusb4500.pdf">STUSB4500</a> 独占 CC1/CC2，各自匹配 CCxDB。NVM 只启 5 V PDO1。VBUS 通过受控功率开关、反灌及过压保护再进入 USB_5V</td>
+<td>先读回配置，核实死电池启动、插拔、弱源和故障态。CC 不并外置 Rd 或模组 CC。USB2 两组同名数据触点在座边合并，SBU 留空</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><a href="https://www.ti.com/lit/ds/symlink/bq25601.pdf">BQ25601</a> 单节带电源路径的充电管理，禁用 OTG，TS 接匹配的电池 NTC 网络</td>
+<td>PSEL 高档上电限流名义 500 mA，不能作为所有端口允许取流的依据。对未枚举、无合同或来源不明的端口要用硬件限流/断开保护，核验有效源能力后再设 IINDPM。首样充电电流以 600 mA 为上限目标，且服从电芯、温度及源能力的最小限值</td>
+</tr>
+<tr>
+<td>BT1、P5</td>
+<td>目标 1800 mAh，受保护单串电池包，带 NTC、过充过放过流保护。<a href="https://www.analog.com/en/products/max17048.html">MAX17048</a> 电量计接电芯侧受保护输出</td>
+<td>先确认电芯容量、额定终止电压、容差、温区、内阻和脉冲放电能力。BQ25601 上电及看门狗复位默认 4.208 V，须定义硬件禁止充电与失效安全状态，验证深放恢复与复位条件。未核对前不可接电芯</td>
+</tr>
+<tr>
+<td>P4、A5</td>
+<td><a href="https://www.ti.com/lit/ds/symlink/tps552892.pdf">TPS552892</a> 候选升降压，从 SYS_RAW 稳压到 V38，U1 三个 VBAT 均接，预留瞬态储能和浪涌抑制</td>
+<td>U1 要求工作范围 3.55–4.4 V、典型 3.8 V，以 3 A 峰值验证。3.8 V × 3 A 在 3.2 V、假定效率 90% 时输入约 3.96 A，另计背光、外设及压降。不可按 3 A 直接选电池和排线</td>
+</tr>
+</tbody>
+</table></div>
+<p>首样用厂商开发板及电池模拟器，盯住 VBUS、SYS_RAW、V38、充电电流、NTC 和壳温。必须补齐各芯片完整外围、电感饱和电流、环路稳定性、热设计、充电参数、故障关断、休眠电流和保护验证。电池包需按适用市场核对<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F104E2B65DDB847B6FB1F9BFAAE8405E">便携式电子产品锂电池安全标准</a>。模组与电池的合格资料不能代替整机的适用评估。</p>
+<h2>重建及复查</h2>
+<p>在本目录用 Python 3.12 和 KiCad 9.0.6 执行。生成脚本会覆盖本目录同名设计文件。保留人工修订时先复制工程。</p>
+<pre><code class="language-powershell">python design.py
+kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt carrier.kicad_sch
+kicad-cli sch export netlist --format kicadxml -o carrier.xml carrier.kicad_sch
+kicad-cli sch export svg --default-font &quot;Microsoft YaHei&quot; -o . carrier.kicad_sch
+kicad-cli pcb export svg --mode-single --layers &quot;Edge.Cuts,Dwgs.User,Cmts.User&quot; --page-size-mode 2 --exclude-drawing-sheet -o plan.svg carrier.kicad_pcb
+python ../../tests/verify.py
+</code></pre></section><section id="android"><div class="num">07　/　安卓系统</div><h1>拾光系统移植说明</h1>
+<p>以 SC668S-CN 的 Android 13 厂商 BSP 为底座，保留电话、IMS、短信、相机、系统文件选择器、通讯录、输入法、蓝牙、Wi-Fi、权限管理、安全更新和恢复环境。以 K21Home 作为 HOME 候选，不附带商店、信息流和常驻游戏服务。当前交付包含应用、输入和产品合并片段，缺厂商引导程序、内核树、HAL、固件、签名材料及实机，无法直接烧写。</p>
+<h2>开发机先试</h2>
+<ol>
+<li>Android 8.0 及以上兼容设备，可直接安装 <code>android/out/K21-debug.apk</code>，或在项目根目录执行 <code>adb install -r android/out/K21-debug.apk</code>。先用普通应用方式打开，保持原桌面可返回。应用名为拾光 K21。撤销前先在系统设置切回原桌面，再卸载 <code>cn.shiguang.k21</code>。</li>
+<li>输入 <code>adb shell am start -n cn.shiguang.k21/.Home</code>，数字 1 到 6 直达，方向选中、确定进入、右软返回。数字 2、4、6、8 控制蛇，5 暂停或重开。工具里有按键测试，系统保留的电源、电话和返回键须另用 getevent 检查。</li>
+<li>拨号、相机、通讯录、系统时钟、设置调用当前系统应用。系统相机负责实际拍摄和保存，桌面不自行获取相机、通讯录、网络或发起通话权限。应用列表展示已安装、已导出的启动入口，能否全程用键盘取决于目标应用。保留触摸兜底。</li>
+<li>使用 Python 3.10+、JDK 17 或更高版本、Android SDK Platform 35 和 Build Tools 35.0.0 在 Windows 重建，运行 <code>python android/build.py --sdk C:\Android\Sdk --jdk C:\Java\jdk-17</code>。采用用户目录 .android 下单独生成的测试证书，密码公开，只用于开发。SDK 35 是编译环境，BSP 目标为 Android 13。测试逻辑可单跑 <code>python android/build.py --test-only</code>。</li>
+</ol>
+<h2>BSP 合并</h2>
+<ul>
+<li>合并前向模组厂索取该料号、该板版本支持电话和 VoLTE 的 Android 13 BSP、签名升级流程、双 ABI 镜像、QUP 配置、屏驱初始化表、Camera HAL 调校文件、热管理和外置充电器接口说明。第一块开发板先验证 <code>adb shell getprop ro.product.cpu.abilist</code>，如用旧版 MRP 二进制需包含 armeabi-v7a，ARM64 CPU 本身无法保证这一点。</li>
+<li>将本目录的 mk、bp 和 kl 放在设备产品目录，拷贝 APK 为同目录 K21Home.apk，由产品构建重签。把 k21-app 替换为已创建的专用应用证书配置，不要使用平台密钥签旧运行库。将 k21.mk 合并到产品 mk。密度 240 使宽度为 320 dp，若有 ro.sf.lcd_density 重复属性，合并到厂商唯一设置处。屏幕刷新率和实际 LCD 时序由屏驱控制。</li>
+<li>合并 kernel.fragment，并核实供应商内核支持 GPIO_PCA953X_IRQ。将 k21-keys.dtsi 的 k21_i2c、tlmm 对应到厂商真实标签，QUP0 SE0 从 UART 改为 I²C，SDA/SCL 为 GPIO0/1，GPIO2 输入低电平中断。补入该 BSP 的 pinctrl、时钟及供电依赖，禁止 UART00 同时占用。若总线波形不合格先降到 100 kHz。使用现有 pca953x 驱动，禁止再用用户态轮询同一端口。</li>
+<li>先以 10 ms 稳定窗验证，使用实际 IRQ 到 input_event 时间分布确认内核节拍影响。老化件回跳超窗则复测 15/20 ms；不要以简单限频吞掉组合键。每个键有独立 gpio-keys 状态。长按导航由系统生成，游戏以按下/释放状态为准。侧面 PWRKEY 是单独的 PMIC 键。确认关屏后电源恢复、松键、唤醒首键及总线错误恢复，防止按键保持。</li>
+<li><code>adb shell getevent -pl</code> 核实设备名为 k21-keypad，否则依实际设备名调整 .kl 文件名。用 <code>adb shell dumpsys input</code> 核实选中的 .kl，<code>adb shell getevent -lt</code> 对照 input.csv，尤其检查 STAR、POUND、方向键同时按。Android 默认右软为 BACK。旧游戏由运行时将其转为右软，不能全局劫持挂断和紧急电话。</li>
+<li>开发镜像保留回退桌面，由设置选择默认 HOME。刷机只使用模组厂对应版本的分区包和说明，先验证救砖和旧版回滚。量产前完成 release 签名、AVB、SELinux enforcing、禁用出厂调试、密钥与升级演练。不可直接抹除射频校准、基带或身份分区。</li>
+<li>中文输入初期用 BSP 软输入法，实体 T9 拼音联想未实现。若补做，使用独立 InputMethodService，在编辑框内接收数字键，游戏画布禁用组合输入。给拨号、短信、通讯录、相机设置厂商键盘焦点和实机快门适配。</li>
+</ul>
+<p>参考 <a href="https://github.com/torvalds/linux/blob/master/Documentation/devicetree/bindings/input/gpio-keys.yaml">Linux GPIO 按键</a>、<a href="https://github.com/torvalds/linux/blob/master/drivers/gpio/gpio-pca953x.c">GPIO 扩展驱动</a>、<a href="https://source.android.com/docs/core/interaction/input/key-layout-files">AOSP 键位文件</a>、<a href="https://developer.android.com/guide/components/intents-common">Android 公开 Intent</a>。</p></section><section id="retro"><div class="num">08　/　怀旧游戏</div><h1>K21 怀旧运行环境</h1>
+<h2>从哪里开始</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>现在能做什么</th>
+<th>还缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游戏 → MRP → 九宫灯</td>
+<td>桌面内解释并运行原创 <a href="retro/mrp/NineLights.mrp">NineLights.mrp</a>，支持数字键或点屏</td>
+<td>安卓真机延时、掉帧、来电切换测试</td>
+</tr>
+<tr>
+<td>游戏 → MRP → 按键测试</td>
+<td>运行原创 <a href="retro/mrp/KeyLab.mrp">KeyLab.mrp</a>，按住的方向、软键与数字会同时亮起，右软退出</td>
+<td>真机测按键手感、扫描和系统派发</td>
+</tr>
+<tr>
+<td>游戏 → 打开 JAR / JAD / MRP</td>
+<td>校验文件结构。两份已知 MRP 可直接运行。其他包经确认交给相应运行时</td>
+<td>Java ME 要装独立运行时，第三方 MRP 要接入授权的完整运行时</td>
+</tr>
+<tr>
+<td>游戏 → Java ME 运行库</td>
+<td>调用 J2ME Loader 正式包，可用 <a href="retro/midlet/KeyLab.jar">KeyLab.jar</a> 试键</td>
+<td>当前桌面 APK 未包含该第三方应用</td>
+</tr>
+<tr>
+<td>游戏 → 冒泡社区</td>
+<td>用外部浏览器打开<a href="https://www.kmgame1.com/about.html">社区介绍</a></td>
+<td>老客户端、登录协议、服务端存续和游戏授权需运营方逐项确认</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>九宫灯玩法</strong>　按 1 到 9 任一键，翻转该灯和上下左右相邻灯的明暗。全部点亮就赢。<code>#</code> 重置，<code>*</code> 或右软退出。复测时从初始状态依次按 1、5、8，应出现全部九灯点亮的提示。</p>
+<p>以下为第三方 vmrp WebAssembly 引擎在本地实际运行两份原创 MRP 的画面。画面来自电脑版浏览器，液晶显示效果与机身延时仍需真机测量。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>初始画面</th>
+<th>通关</th>
+<th>上 + 右 + 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="初始" src="retro/mrp/vmrp-NineLights-start.png" /></td>
+<td><img alt="全亮" src="retro/mrp/vmrp-NineLights-win.png" /></td>
+<td><img alt="三键同按" src="retro/mrp/vmrp-KeyLab-chord.png" /></td>
+</tr>
+</tbody>
+</table></div>
+<h2>MRP 的两条执行路径</h2>
+<p><strong>桌面内的演示解释器</strong>　<a href="retro/mrp/build.py">生成器</a> 直接写入 MRPG 索引、带 NUL 的 <code>start.mr</code> 名称、脚本和 CRC32。脚本采用 <code>1B 4D 52 50 80 01</code> 头及 32 位小端整数，注册 <code>dealevent</code> 接收按下与松开。游戏规则、灯的初始状态与绘制命令保存在 MRP 内。<a href="retro/android/k21/retro/MrpProgram.java">MrpProgram</a> 解释 LOADK、GETGLOBAL、SETGLOBAL、ADD、SUB、EQ、JMP、CALL、RETURN、CLOSURE，主机只提供清屏、矩形、文字、刷新和退出。</p>
+<p>桌面进程先核对完整包 SHA-256，只运行随项目提供的两份已知字节流。每包 ≤16 KiB，每函数 ≤256 常量和 2,048 条指令，仅前跳，不支持递归。每个按键事件最多 2,048 条指令、128 次主机调用。无任意代码加载、文件、短信、网络或 ARM 扩展接口。数字和方向仅派发边沿，焦点丢失补松键。单帧 RGB565 约 150 KiB，240×320 在 480×640 有效绘图区可整数放大 2 倍。渲染随事件刷新。此处的执行预算不能直接换算为硬件毫秒数。</p>
+<p><strong>第三方 MRP</strong>　<a href="retro/android/k21/retro/RetroArchive.java">RetroArchive</a> 支持新版索引式和旧版顺序式预检，核对包头、长度、索引边界和 <code>start.mr</code>，不解压执行用户代码。仅有 <code>.ext</code> 的插件、非标准入口和部分封装版本会被拒绝。其他通过检查的包交给独立应用，需与桌面使用同一产品应用证书、不同 UID，且声明签名级导入权限。没有适配包时会显示缺少运行时。请勿使用平台密钥签游戏应用，避免给旧游戏系统权限。</p>
+<p><a href="https://github.com/Yichou/mrpoid2018/tree/46694aefcdacd42ab8fdb2b6209c588a01b60dd2">Mrpoid 2018</a> 的 <a href="https://github.com/Yichou/mrpoid2018/blob/46694aefcdacd42ab8fdb2b6209c588a01b60dd2/lib/build.gradle">构建文件</a> 只列 x86 和 armeabi-v7a。若采用这条路线，需要 ARMv7 用户空间、可用的 32 位进程和兼容的原生库。拿到板卡后读取 <code>adb shell getprop ro.product.cpu.abilist32</code>，再用真实 APK 和已授权样本验证。仅凭 SoC 写着 64 位无法作出结论。另一个方向是 <a href="https://github.com/vmrp/vmrp/tree/ffe01e9fc203a830ad55b6b9636500e0fdc971b4">vmrp</a> 的 ARM 指令模拟，能绕开宿主进程位数绑定，但需单独验证速度、音频、存储、插件和许可。</p>
+<h3>完整运行时移植接点</h3>
+<ol>
+<li>仅在有完整授权并完成现代 Android 适配的独立运行时工程中，加入 <a href="retro/port/com/mrpoid/app/K21OpenActivity.java">K21OpenActivity</a>、<a href="retro/port/com/mrpoid/app/K21Input.java">K21Input</a> 和 <a href="retro/port/AndroidManifest.fragment.xml">Manifest 片段</a>。同时复用 <code>RetroArchive.java</code>、<code>MrpKeys.java</code>、<code>MrpAndroidKeys.java</code>。保持应用 ID <code>com.mrpoid.mrpliset</code>。桌面配置已包含该包的可见性与签名权限申请。</li>
+<li>原 <a href="https://github.com/Yichou/mrpoid2018/blob/46694aefcdacd42ab8fdb2b6209c588a01b60dd2/lib/src/main/java/com/mrpoid/app/ExternActivity.java">ExternActivity</a> 把 URI 的 path 当作文件系统路径。请关闭其对外导出。新接收端仅接受 <code>ACTION_VIEW + application/mrp + content://</code> 和临时读权限，经流复制并复检后，以 SHA-256 文件名在应用私有目录落盘。单包 ≤16 MiB，导入包总额 ≤64 MiB。清理旧导入包需单独做用户可控的删除界面。</li>
+<li>所有虚拟机进程初始化时必须让 <code>Emulator.getVmFullPath()</code> 指向 <code>getFilesDir()</code> 下相同的子目录，如 <code>files/vm/mythroad/240x320/</code>。先创建目录并按授权部署字体，用应用私有路径替换原始公共 SD 卡根。接收端会拒绝公共路径。使用相对名交给 <code>MrpoidMain.runMrp</code>。需改造旧版服务启动和生命周期管理。</li>
+<li>在游戏画面有焦点时使用 <code>K21Input.dispatch(event)</code>，消费已识别的事件。禁用旧画面对同一物理键的重复派发。弹出编辑框、来电和暂停前调用 <code>releaseAll()</code>。上游 <a href="https://github.com/Yichou/mrpoid2018/blob/46694aefcdacd42ab8fdb2b6209c588a01b60dd2/lib/src/main/java/com/mrpoid/core/EmuScreen.java">EmuScreen.handleKeyEvent</a> 需尤其检查松键路径。</li>
+<li>上游 <a href="https://github.com/Yichou/mrpoid2018/blob/46694aefcdacd42ab8fdb2b6209c588a01b60dd2/lib/src/main/AndroidManifest.xml">库清单</a> 含拨号、短信、电话状态和网络等权限。离线版应移除对应权限与宿主接口，检查合并后的清单，测试系统拒绝时的行为。清除非必要统计和自动下载，完全隔离付费与联网。用独立 UID、无特权、无共享存储的进程验证旧软件。对运行 ARM 插件的 VM 还需逐项审查宿主接口与文件边界。</li>
+<li>验收门槛包括 Android 13/14 上冷启动、切后台、来电、锁屏、中文字体与音频、存档、按住并松开三键，以及单个游戏异常后桌面可恢复。接收端只通过针对上游 API 签名桩的编译检查，未与完整旧工程链接、安装或上机。</li>
+</ol>
+<p>Mrpoid 部分文件有 Apache-2.0 头，尚未确认仓库中全部原生库、字体和插件授权。vmrp 仓库附 <a href="https://github.com/vmrp/vmrp/blob/ffe01e9fc203a830ad55b6b9636500e0fdc971b4/LICENSE">GPL-3.0</a>，打包前另核对随附运行时、字体和游戏的分发条件。本项目未附这些第三方二进制。</p>
+<h2>Java ME</h2>
+<ol>
+<li>选用 <a href="https://github.com/nikita36078/J2ME-Loader/releases/tag/1.9.1">J2ME Loader 1.9.1 正式发布版</a>。在电脑上执行 <code>python verify_loader.py &lt;下载的APK路径&gt;</code> 可离线核对本次检查的 GitHub 版哈希和 ARM ABI。该程序不安装 APK。上游主项目附 <a href="https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/LICENSE">Apache-2.0 许可</a>，产品预装前复核所有第三方依赖。</li>
+<li>已用 aapt2、apksigner 核验正式 1.9.1-open、版本号 103，包名 <code>ru.playsoftware.j2meloader</code>，包含 arm64-v8a、armeabi-v7a、x86、x86_64。该 APK 的签名证书 SHA-256 为 <code>de1bd54dfc5a8b856c4e82486dfb0c9857427b8f918f2a35d029d5bf569af79c</code>。桌面按包名寻址，安装来源仍需核验。调试版的 .debug 后缀不匹配。</li>
+<li>在 J2ME Loader 中开启 <strong>Keypad phone mode</strong>，关闭虚拟键盘、平滑缩放和不需要的过滤，先用 240×320、竖屏、等比居中测试。176×220 原画按两倍显示为 352×440。若游戏涉及 Motorola、Sony Ericsson、诺基亚扩展键或触摸 API，逐包存配置。</li>
+<li>将 <code>midlet/KeyLab.jar</code> 复制到设备的下载目录，桌面选择「游戏 → 打开 JAR / JAD / MRP」。确认文件名称和来源后交给 J2ME Loader，在其安装器中完成转换并启动。按住「上 + 右 + 5」，松开方向再松开 5，观察 D / U / R（按下、松开、重复）计数。<code>* + #</code> 同按可退出。测试包使用 Java 8 类文件和 MIDP 2.0 API，未做老式 CLDC 物理机预校验。</li>
+<li>打开 <code>.jad</code> 时仅支持简单、单行字段的本地描述文件，JAR 地址须为同目录 ASCII 文件名。系统选择器不会自动授予旁边文件权限，运行时可能再次询问 JAR 路径。远程 JAD 和跨目录 URL 在本桌面被拒绝。普通 JAR 可以直接导入。</li>
+</ol>
+<p><img alt="在 MicroEmulator 中运行 KeyLab" src="retro/midlet/KeyLab.png" /></p>
+<p>桌面采用 <a href="https://developer.android.com/reference/android/content/Intent#ACTION_OPEN_DOCUMENT">Android 系统文档选择器</a> 和<a href="https://developer.android.com/training/secure-file-sharing/share-file">临时读取授权</a>。校验在单个后台任务执行，限制原文件 16 MiB、JAR 顺序展开 32 MiB、条目 4,096、清单 64 KiB。仅核对元数据和结构，未验证所有资源与运行代码，外部运行时仍须按不可信数据处理，尤其是可能变化的 URI。JAR 与 JAD 的目标行为见上游 <a href="https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/AndroidManifest.xml">Manifest</a> 和 <a href="https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/woesss/j2me/installer/AppInstaller.java">AppInstaller</a>。</p>
+<h2>键位契约</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>K21</th>
+<th>Android 键码名</th>
+<th>Java ME 默认布局</th>
+<th>MRP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–9</td>
+<td>0–9</td>
+<td>48–57</td>
+<td>0–9</td>
+</tr>
+<tr>
+<td>星、井</td>
+<td>STAR、POUND</td>
+<td>42、35</td>
+<td>10、11</td>
+</tr>
+<tr>
+<td>上、下、左、右</td>
+<td>DPAD_UP、DOWN、LEFT、RIGHT</td>
+<td>−1、−2、−3、−4</td>
+<td>12、13、14、15</td>
+</tr>
+<tr>
+<td>确认</td>
+<td>DPAD_CENTER</td>
+<td>−5</td>
+<td>20</td>
+</tr>
+<tr>
+<td>左软、返回</td>
+<td>SOFT_LEFT、BACK</td>
+<td>−6、−7</td>
+<td>17、18</td>
+</tr>
+<tr>
+<td>接听、结束</td>
+<td>CALL、ENDCALL</td>
+<td>系统优先</td>
+<td>系统优先</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/shell/MicroActivity.java">MicroActivity</a> 在按键手机模式下将 BACK 转为 SOFT_RIGHT，<a href="https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/lcdui/keyboard/KeyMapper.java">KeyMapper</a> 补齐方向中心键。若关掉该模式，BACK 默认打开选项菜单。MRP 编码参照 <a href="https://github.com/Yichou/mrpoid2018/blob/46694aefcdacd42ab8fdb2b6209c588a01b60dd2/lib/src/main/java/com/mrpoid/core/MrDefines.java">MrDefines</a>。</p>
+<h2>冒泡社区的边界</h2>
+<p><a href="https://www.kmgame1.com/about.html">杭州凯米的社区介绍</a> 展示了 MRP、社区应用及小程序入口。旧客户端的账号、登录、聊天、服务器列表和联机游戏依赖对应运营系统。项目只提供外部浏览器入口，不携带客户端、账号或支付模块。下一步通过<a href="https://www.kmgame1.com/custom.html">运营方客服</a> 核实目标游戏版本、服务地区、测试账号、支持协议和授权范围，再分别验证。未确认前保留离线模式。</p>
+<h2>本地复测</h2>
+<p>以下命令从 <code>retro</code> 目录运行。使用 Python 3 和含 java、javac 的 JDK 11 以上版本。桌面 APK 使用父目录 <code>android/build.py</code> 编译。</p>
+<pre><code class="language-powershell">python mrp/build.py
+python test.py
+python test.py --apk ../android/out/K21-debug.apk
+</code></pre>
+<p>生成器会覆盖两份自制 MRP，测试会刷新两张 JVM 渲染图片。已通过 29 项归档检查和 107 项解释器、键状态检查，覆盖超限与截断、错误入口、重复边沿、失焦清键、九宫灯复位与解法。测试不要求联网。最后一行须在 APK 生成后运行，用来核对两份内置 MRP 及 DEX 中的白名单哈希。若主动修改字节码，须复核变化再更新 <code>MrpProgram</code> 的两条白名单哈希。</p>
+<p><strong>可选交叉检查</strong>　把 <a href="https://central.sonatype.com/artifact/org.microemu/microemulator/2.0.4">MicroEmulator 2.0.4</a> 放在工程外的本地目录。<code>python midlet/build.py &lt;microemulator-2.0.4.jar&gt;</code> 构建测试 MIDlet。<code>python midlet/check.py &lt;microemulator-2.0.4.jar&gt;</code> 在真实 LCDUI 桌面模拟器中以 240×320 加载 JAD 与 JAR，验证按下三键、重复一次、释放三键，保存 <code>midlet/KeyLab.png</code>。已实跑通过。</p>
+<p><strong>MRP 交叉检查</strong>　使用<a href="https://vmrp.github.io/vmrp_v1.0/main.html">上游 vmrp Web 版</a> 的 <code>vmrp.js</code>、<code>vmrp.wasm</code>，另备上述固定提交的 <code>wasm/dist</code> 目录。运行 <code>python tests/vmrp_check.py &lt;wasm/dist路径&gt; &lt;引擎目录&gt;</code>。需 Python Playwright、Pillow、本机 Chrome。脚本核验引擎哈希，在独立浏览器中拦截所有页面请求，只提供本地引擎、字体、必要脚本和自制 MRP。已通过启动、九灯全亮与三键同按检查。用于核查格式的上游代码见 <a href="https://github.com/vmrp/vmrp/blob/ffe01e9fc203a830ad55b6b9636500e0fdc971b4/mythroad/mythroad.c">索引和绘图接口</a>、<a href="https://github.com/vmrp/vmrp/blob/ffe01e9fc203a830ad55b6b9636500e0fdc971b4/mythroad/src/mr_undump.c">字节码结构</a> 和 <a href="https://github.com/vmrp/vmrp/blob/ffe01e9fc203a830ad55b6b9636500e0fdc971b4/mythroad/src/h/mr_opcodes.h">操作码</a>。</p>
+<p><strong>仍需实测</strong>　Android 真机分屏/锁屏恢复、三键松开、长按重复、屏幕录制对比帧时间、J2ME Loader 实机导入、完整 MRP 宿主与冒泡联网。当前所有截图来自桌面端软件环境。</p></section></div></main></body></html>

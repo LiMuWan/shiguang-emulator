@@ -1,0 +1,8 @@
+// Copy source APK as instructed in README. Re-sign with a dedicated product app certificate.
+android_app_import {
+    name: "K21Home",
+    apk: "K21Home.apk",
+    certificate: "k21-app",
+    product_specific: true,
+    dex_preopt: { enabled: false },
+}

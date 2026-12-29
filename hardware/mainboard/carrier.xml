@@ -1,0 +1,2235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>carrier.kicad_sch</source>
+    <date>2026-12-16T16:14:25+0800</date>
+    <tool>Eeschema 9.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>K21 / Interface study only - NOT FOR FABRICATION</title>
+        <company/>
+        <rev>A0</rev>
+        <date/>
+        <source>carrier.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="A1">
+      <value>Audio filters + loads</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>82f47e26-1ebc-5204-9350-c948b2f2dadd</tstamps>
+    </comp>
+    <comp ref="A2">
+      <value>50R feed + pi x3</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e982bdda-75e2-5661-bbf3-746f342c5d28</tstamps>
+    </comp>
+    <comp ref="A3">
+      <value>ESD + shield bond</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b6704767-c8eb-5242-a0b8-958af6010d11</tstamps>
+    </comp>
+    <comp ref="A4">
+      <value>TVS / 1k / side SW</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21edec3e-bd09-52ca-b0be-fcd279070ece</tstamps>
+    </comp>
+    <comp ref="A5">
+      <value>Rail decoupling</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4677c8be-9df3-520f-ba2d-c03a7a52c7f4</tstamps>
+    </comp>
+    <comp ref="A6">
+      <value>PM bus PU + I/O adapt</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_A6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5b1b2bb0-a4fe-5c2d-bd59-90b5d8a92248</tstamps>
+    </comp>
+    <comp ref="BT1">
+      <value>1S protected / NTC</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_BT1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b9528b0-0ecb-5b82-9816-431c664b987b</tstamps>
+    </comp>
+    <comp ref="C1">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_C1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a6f8231b-6c83-512c-abef-ee6bd26cba28</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_C2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>730966e7-57b1-5b3d-9d06-9b09f17174cc</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>1u</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_C3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9639135b-a27d-5c6a-95b5-a7f1f839291d</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>KP21 24P</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dedb2c95-c6eb-5770-a98e-35414247bbdc</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>LCM / DSI-2 target</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c03b622a-d5c9-599d-933a-dffe34c0aa51</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>Touch 1V8 / option</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>22ceee36-23d8-5a62-a7fa-1a60a254664b</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>Rear 5MP / CSI-2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>241d13c9-9cfd-5d2b-949a-e408d8b70580</tstamps>
+    </comp>
+    <comp ref="J6">
+      <value>Nano SIM + filters</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a314fe65-020f-59ad-8863-152efe7eb021</tstamps>
+    </comp>
+    <comp ref="J7">
+      <value>Type-C USB2 sink</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_J7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5263935e-69be-50c8-acfd-87915a890215</tstamps>
+    </comp>
+    <comp ref="P1">
+      <value>STUSB4500 stage</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f14b44d2-e33f-554c-a650-e1fdc0f4db1a</tstamps>
+    </comp>
+    <comp ref="P2">
+      <value>OVP + reverse blocking</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>279cb1f2-d498-5992-891a-ca4bfbf8890c</tstamps>
+    </comp>
+    <comp ref="P3">
+      <value>BQ25601 stage</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b5d062d-55f3-5e2c-b352-19876558142f</tstamps>
+    </comp>
+    <comp ref="P4">
+      <value>TPS552892 stage</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>421743de-4a16-575f-b2e8-c257cd63e353</tstamps>
+    </comp>
+    <comp ref="P5">
+      <value>MAX17048 stage</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51400526-6d3d-5a4e-a2f8-c093a13a917d</tstamps>
+    </comp>
+    <comp ref="P6">
+      <value>1V8 LDO / EN=REF18</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d2edbd0-60c2-52f3-89c0-f127a2f8df91</tstamps>
+    </comp>
+    <comp ref="P7">
+      <value>LED constant current</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_P7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c5d6772-0acb-5524-8dad-f85dd2865e2c</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b9aa2618-33a4-549a-a3e4-e4a435a8b897</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>968f5185-dc9c-5499-bf0d-dfe9d8202105</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>095e7c2f-9137-59fb-a803-a1a5c5a28c75</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R4" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fc394344-68f6-5afb-808d-adff8ebc3102</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R5" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4017e67-fb0b-5f19-8950-8064bac9fc16</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R6" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f0c0bac-fb95-549c-8ea3-a00c2a493af7</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R7" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a72b120-8b12-5b77-bfa3-34eaae47f4d4</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R8" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3845964-dfd7-57e1-9d63-07efe7a58d8a</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R9" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84c43245-33f0-58cf-9460-d31e165c0c08</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R10" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8346300f-4585-5806-9106-d6476a8066d2</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R11" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53ebb1a6-5201-53fe-8de5-fc8f51b0a542</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R12" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9eaa7ddf-a757-5567-81e6-3d29dbd33fb0</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R13" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0daaeae8-786a-5cc9-88a1-86e22dbfebfd</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R14" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1018aa10-1fd2-5e5b-8cbc-7bbd2d9db8e9</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R15" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f784fd7d-c473-5470-8925-6bdd8ab43a24</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R16" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8da11c21-523d-52a4-ad80-9d81f815cf58</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R17" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e10dd3dc-0de7-59cf-8d1e-162096900f32</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R18" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b0014848-bef2-562d-b997-6458b5aacd32</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R19" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9230ff82-6fcd-5113-9b11-2de7d50d45bf</tstamps>
+    </comp>
+    <comp ref="R20">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R20" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ccc81a1-e16e-5eeb-a1af-b95588a70508</tstamps>
+    </comp>
+    <comp ref="R21">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R21" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d142ef9f-d356-5171-90b8-8fd14bde1320</tstamps>
+    </comp>
+    <comp ref="R22">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R22" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69047cf0-124b-5391-8085-5d8beca655cb</tstamps>
+    </comp>
+    <comp ref="R23">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R23" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>050776cd-7b35-5251-ae9b-30a654017473</tstamps>
+    </comp>
+    <comp ref="R24">
+      <value>22k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R24" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>015613de-1252-5ec8-a3ae-6200bc43f51f</tstamps>
+    </comp>
+    <comp ref="R25">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R25" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f61e255-ae33-5e19-9405-c3e028fa5068</tstamps>
+    </comp>
+    <comp ref="R26">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R26" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ee75081-37fe-5963-b4a2-9d10f48bcad9</tstamps>
+    </comp>
+    <comp ref="R27">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R27" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>897d43e6-59ec-520e-a8e1-8bb978df4df9</tstamps>
+    </comp>
+    <comp ref="R28">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R28" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bd96ca5-f0d3-5631-8e6a-d37728a87803</tstamps>
+    </comp>
+    <comp ref="R29">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R29" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>40217cae-6f58-51ee-bfb8-54d66e147ba3</tstamps>
+    </comp>
+    <comp ref="R30">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R30" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fed1303f-785a-52e7-9693-f30343208229</tstamps>
+    </comp>
+    <comp ref="R31">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R31" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dfb211e5-8bd9-580c-b43b-e021cf899c31</tstamps>
+    </comp>
+    <comp ref="R32">
+      <value>2k2</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R32" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>534ed48d-ca3c-5ef2-9ff6-60bb102f51ac</tstamps>
+    </comp>
+    <comp ref="R33">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_R33" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31ab001f-43a0-549d-8853-fce32a205a39</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>SC668S-CN / selected</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_U1" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ccaf8bf-6897-54ff-9598-87b4eb2c68fa</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>TCA6424A RGJ</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Carrier" part="Block_U2" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="carrier.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>724d121c-945f-5c0f-8d3e-1c84d62f29ac</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Carrier" part="Block_A1">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">Audio filters + loads</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="EAR_M" name="EAR_M" type="passive"/>
+        <pin num="EAR_P" name="EAR_P" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="MIC1_M" name="MIC1_M" type="passive"/>
+        <pin num="MIC1_P" name="MIC1_P" type="passive"/>
+        <pin num="SPK_M" name="SPK_M" type="passive"/>
+        <pin num="SPK_P" name="SPK_P" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_A2">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">50R feed + pi x3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="ANT_DRX" name="ANT_DRX" type="passive"/>
+        <pin num="ANT_MAIN" name="ANT_MAIN" type="passive"/>
+        <pin num="ANT_WIFI_BT" name="ANT_WIFI_BT" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_A3">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">ESD + shield bond</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="CC1" name="CC1" type="passive"/>
+        <pin num="CC2" name="CC2" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SHIELD" name="SHIELD" type="passive"/>
+        <pin num="USB_DM" name="USB_DM" type="passive"/>
+        <pin num="USB_DP" name="USB_DP" type="passive"/>
+        <pin num="VBUS_RAW" name="VBUS_RAW" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_A4">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">TVS / 1k / side SW</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PMIC_KEY" name="PMIC_KEY" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_A5">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">Rail decoupling</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="CAM11" name="CAM11" type="passive"/>
+        <pin num="CAM28" name="CAM28" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="IO18" name="IO18" type="passive"/>
+        <pin num="LCM28" name="LCM28" type="passive"/>
+        <pin num="V38" name="V38" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_A6">
+      <fields>
+        <field name="Reference">A</field>
+        <field name="Value">PM bus PU + I/O adapt</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="CHG_INT_N" name="CHG_INT_N" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PD_ALERT_N" name="PD_ALERT_N" type="passive"/>
+        <pin num="PM_SCL" name="PM_SCL" type="passive"/>
+        <pin num="PM_SDA" name="PM_SDA" type="passive"/>
+        <pin num="REF18" name="REF18" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_BT1">
+      <fields>
+        <field name="Reference">B</field>
+        <field name="Value">1S protected / NTC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BAT_NTC" name="BAT_NTC" type="passive"/>
+        <pin num="BAT_P" name="BAT_P" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">KP21 24P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="FPC_1" type="passive"/>
+        <pin num="2" name="FPC_2" type="passive"/>
+        <pin num="3" name="FPC_3" type="passive"/>
+        <pin num="4" name="FPC_4" type="passive"/>
+        <pin num="5" name="FPC_5" type="passive"/>
+        <pin num="6" name="FPC_6" type="passive"/>
+        <pin num="7" name="FPC_7" type="passive"/>
+        <pin num="8" name="FPC_8" type="passive"/>
+        <pin num="9" name="FPC_9" type="passive"/>
+        <pin num="10" name="FPC_10" type="passive"/>
+        <pin num="11" name="FPC_11" type="passive"/>
+        <pin num="12" name="FPC_12" type="passive"/>
+        <pin num="13" name="FPC_13" type="passive"/>
+        <pin num="14" name="FPC_14" type="passive"/>
+        <pin num="15" name="FPC_15" type="passive"/>
+        <pin num="16" name="FPC_16" type="passive"/>
+        <pin num="17" name="FPC_17" type="passive"/>
+        <pin num="18" name="FPC_18" type="passive"/>
+        <pin num="19" name="FPC_19" type="passive"/>
+        <pin num="20" name="FPC_20" type="passive"/>
+        <pin num="21" name="FPC_21" type="passive"/>
+        <pin num="22" name="FPC_22" type="passive"/>
+        <pin num="23" name="FPC_23" type="passive"/>
+        <pin num="24" name="FPC_24" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">LCM / DSI-2 target</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="DSI_CLK_N" name="DSI_CLK_N" type="passive"/>
+        <pin num="DSI_CLK_P" name="DSI_CLK_P" type="passive"/>
+        <pin num="DSI_LN0_N" name="DSI_LN0_N" type="passive"/>
+        <pin num="DSI_LN0_P" name="DSI_LN0_P" type="passive"/>
+        <pin num="DSI_LN1_N" name="DSI_LN1_N" type="passive"/>
+        <pin num="DSI_LN1_P" name="DSI_LN1_P" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="IO18" name="IO18" type="passive"/>
+        <pin num="LCD_RST" name="LCD_RST" type="passive"/>
+        <pin num="LCD_TE" name="LCD_TE" type="passive"/>
+        <pin num="LCM28" name="LCM28" type="passive"/>
+        <pin num="LED_A" name="LED_A" type="passive"/>
+        <pin num="LED_K" name="LED_K" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J4">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Touch 1V8 / option</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="IO18" name="IO18" type="passive"/>
+        <pin num="LCM28" name="LCM28" type="passive"/>
+        <pin num="TP_INT" name="TP_INT" type="passive"/>
+        <pin num="TP_RST" name="TP_RST" type="passive"/>
+        <pin num="TP_SCL" name="TP_SCL" type="passive"/>
+        <pin num="TP_SDA" name="TP_SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J5">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Rear 5MP / CSI-2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="CAM11" name="CAM11" type="passive"/>
+        <pin num="CAM28" name="CAM28" type="passive"/>
+        <pin num="CAM_SCL" name="CAM_SCL" type="passive"/>
+        <pin num="CAM_SDA" name="CAM_SDA" type="passive"/>
+        <pin num="CSI1_CLK_N" name="CSI1_CLK_N" type="passive"/>
+        <pin num="CSI1_CLK_P" name="CSI1_CLK_P" type="passive"/>
+        <pin num="CSI1_LN0_N" name="CSI1_LN0_N" type="passive"/>
+        <pin num="CSI1_LN0_P" name="CSI1_LN0_P" type="passive"/>
+        <pin num="CSI1_LN1_N" name="CSI1_LN1_N" type="passive"/>
+        <pin num="CSI1_LN1_P" name="CSI1_LN1_P" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="IO18" name="IO18" type="passive"/>
+        <pin num="MCAM_MCLK" name="MCAM_MCLK" type="passive"/>
+        <pin num="MCAM_PWDN" name="MCAM_PWDN" type="passive"/>
+        <pin num="MCAM_RST" name="MCAM_RST" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J6">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Nano SIM + filters</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SIM_C" name="SIM_C" type="passive"/>
+        <pin num="SIM_D" name="SIM_D" type="passive"/>
+        <pin num="SIM_R" name="SIM_R" type="passive"/>
+        <pin num="SIM_VCC" name="SIM_VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_J7">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Type-C USB2 sink</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="DP" type="passive"/>
+        <pin num="A7" name="DM" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="DP" type="passive"/>
+        <pin num="B7" name="DM" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P1">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">STUSB4500 stage</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="CC1" name="CC1" type="passive"/>
+        <pin num="CC2" name="CC2" type="passive"/>
+        <pin num="GATE_N" name="GATE_N" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PD_ALERT_N" name="PD_ALERT_N" type="passive"/>
+        <pin num="PM_SCL" name="PM_SCL" type="passive"/>
+        <pin num="PM_SDA" name="PM_SDA" type="passive"/>
+        <pin num="VBUS_RAW" name="VBUS_RAW" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P2">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">OVP + reverse blocking</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GATE_N" name="GATE_N" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="USB_5V" name="USB_5V" type="passive"/>
+        <pin num="VBUS_RAW" name="VBUS_RAW" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P3">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">BQ25601 stage</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BAT_NTC" name="BAT_NTC" type="passive"/>
+        <pin num="BAT_P" name="BAT_P" type="passive"/>
+        <pin num="CHG_INT_N" name="CHG_INT_N" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PM_SCL" name="PM_SCL" type="passive"/>
+        <pin num="PM_SDA" name="PM_SDA" type="passive"/>
+        <pin num="SYS_RAW" name="SYS_RAW" type="passive"/>
+        <pin num="USB_5V" name="USB_5V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P4">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">TPS552892 stage</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="SYS_RAW" name="SYS_RAW" type="passive"/>
+        <pin num="V38" name="V38" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P5">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">MAX17048 stage</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BAT_P" name="BAT_P" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="PM_SCL" name="PM_SCL" type="passive"/>
+        <pin num="PM_SDA" name="PM_SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P6">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">1V8 LDO / EN=REF18</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="K18" name="K18" type="passive"/>
+        <pin num="REF18" name="REF18" type="passive"/>
+        <pin num="V38" name="V38" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_P7">
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">LED constant current</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="BL_PWM" name="BL_PWM" type="passive"/>
+        <pin num="GND" name="GND" type="passive"/>
+        <pin num="LED_A" name="LED_A" type="passive"/>
+        <pin num="LED_K" name="LED_K" type="passive"/>
+        <pin num="V38" name="V38" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R13">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R14">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R15">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R16">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R17">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R18">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R19">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R20">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R21">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R22">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R23">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R24">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R25">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R26">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R27">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R28">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R29">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R30">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R31">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R32">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">2k2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R33">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_R9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">22k</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SC668S-CN / selected</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="9" name="LDO9A_1V8" type="passive"/>
+        <pin num="10" name="LDO12A_1V8" type="passive"/>
+        <pin num="11" name="ELDO1_2V8" type="passive"/>
+        <pin num="13" name="LDO2C_1V1" type="passive"/>
+        <pin num="14" name="LDO3C_2V8" type="passive"/>
+        <pin num="19" name="ANT_MAIN" type="passive"/>
+        <pin num="32" name="USB_DP" type="passive"/>
+        <pin num="33" name="USB_DM" type="passive"/>
+        <pin num="36" name="VBAT" type="passive"/>
+        <pin num="37" name="VBAT" type="passive"/>
+        <pin num="38" name="VBAT" type="passive"/>
+        <pin num="39" name="PWRKEY" type="passive"/>
+        <pin num="41" name="USB_VBUS" type="passive"/>
+        <pin num="42" name="USB_VBUS" type="passive"/>
+        <pin num="44" name="MIC1_P" type="passive"/>
+        <pin num="45" name="MIC1_M" type="passive"/>
+        <pin num="52" name="EAR_M" type="passive"/>
+        <pin num="53" name="EAR_P" type="passive"/>
+        <pin num="54" name="SPK_M" type="passive"/>
+        <pin num="55" name="SPK_P" type="passive"/>
+        <pin num="58" name="GPIO25" type="passive"/>
+        <pin num="59" name="GPIO24" type="passive"/>
+        <pin num="60" name="GPIO23_I2C10_SCL" type="passive"/>
+        <pin num="61" name="GPIO22_I2C10_SDA" type="passive"/>
+        <pin num="73" name="MCAM_PWDN" type="passive"/>
+        <pin num="74" name="MCAM_RST" type="passive"/>
+        <pin num="75" name="CAM_I2C_SCL" type="passive"/>
+        <pin num="76" name="CAM_I2C_SDA" type="passive"/>
+        <pin num="88" name="CSI1_CLK_P" type="passive"/>
+        <pin num="89" name="CSI1_CLK_N" type="passive"/>
+        <pin num="90" name="CSI1_LN0_P" type="passive"/>
+        <pin num="91" name="CSI1_LN0_N" type="passive"/>
+        <pin num="92" name="CSI1_LN1_P" type="passive"/>
+        <pin num="93" name="CSI1_LN1_N" type="passive"/>
+        <pin num="99" name="MCAM_MCLK" type="passive"/>
+        <pin num="115" name="DSI_CLK_P" type="passive"/>
+        <pin num="116" name="DSI_CLK_N" type="passive"/>
+        <pin num="117" name="DSI_LN0_P" type="passive"/>
+        <pin num="118" name="DSI_LN0_N" type="passive"/>
+        <pin num="119" name="DSI_LN1_P" type="passive"/>
+        <pin num="120" name="DSI_LN1_N" type="passive"/>
+        <pin num="126" name="LCD_TE" type="passive"/>
+        <pin num="127" name="LCD_RST" type="passive"/>
+        <pin num="129" name="ANT_WIFI_BT" type="passive"/>
+        <pin num="138" name="TP_RST" type="passive"/>
+        <pin num="139" name="TP_INT" type="passive"/>
+        <pin num="140" name="TP_I2C_SCL" type="passive"/>
+        <pin num="141" name="USIM1_VDD" type="passive"/>
+        <pin num="142" name="USIM1_DATA" type="passive"/>
+        <pin num="143" name="USIM1_CLK" type="passive"/>
+        <pin num="144" name="USIM1_RST" type="passive"/>
+        <pin num="149" name="ANT_DRX" type="passive"/>
+        <pin num="152" name="PWM" type="passive"/>
+        <pin num="199" name="GPIO2" type="passive"/>
+        <pin num="206" name="TP_I2C_SDA" type="passive"/>
+        <pin num="245" name="GPIO1_I2C00_SCL" type="passive"/>
+        <pin num="246" name="GPIO0_I2C00_SDA" type="passive"/>
+        <pin num="GND_ALL" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Carrier" part="Block_U2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TCA6424A RGJ</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="P00" type="passive"/>
+        <pin num="2" name="P01" type="passive"/>
+        <pin num="3" name="P02" type="passive"/>
+        <pin num="4" name="P03" type="passive"/>
+        <pin num="5" name="P04" type="passive"/>
+        <pin num="6" name="P05" type="passive"/>
+        <pin num="7" name="P06" type="passive"/>
+        <pin num="8" name="P07" type="passive"/>
+        <pin num="9" name="P10" type="passive"/>
+        <pin num="10" name="P11" type="passive"/>
+        <pin num="11" name="P12" type="passive"/>
+        <pin num="12" name="P13" type="passive"/>
+        <pin num="13" name="P14" type="passive"/>
+        <pin num="14" name="P15" type="passive"/>
+        <pin num="15" name="P16" type="passive"/>
+        <pin num="16" name="P17" type="passive"/>
+        <pin num="17" name="P20" type="passive"/>
+        <pin num="18" name="P21" type="passive"/>
+        <pin num="19" name="P22" type="passive"/>
+        <pin num="20" name="P23" type="passive"/>
+        <pin num="21" name="P24" type="passive"/>
+        <pin num="22" name="P25" type="passive"/>
+        <pin num="23" name="P26" type="passive"/>
+        <pin num="24" name="P27" type="passive"/>
+        <pin num="25" name="GND" type="passive"/>
+        <pin num="26" name="ADDR" type="passive"/>
+        <pin num="27" name="VCCP" type="passive"/>
+        <pin num="28" name="RESET_N" type="passive"/>
+        <pin num="29" name="SCL" type="passive"/>
+        <pin num="30" name="SDA" type="passive"/>
+        <pin num="31" name="VCCI" type="passive"/>
+        <pin num="32" name="INT_N" type="passive"/>
+        <pin num="EP" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Carrier">
+      <uri>Carrier.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/ANT_DRX" class="Default">
+      <node ref="A2" pin="ANT_DRX" pinfunction="ANT_DRX" pintype="passive"/>
+      <node ref="U1" pin="149" pinfunction="ANT_DRX" pintype="passive"/>
+    </net>
+    <net code="2" name="/ANT_MAIN" class="Default">
+      <node ref="A2" pin="ANT_MAIN" pinfunction="ANT_MAIN" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="ANT_MAIN" pintype="passive"/>
+    </net>
+    <net code="3" name="/ANT_WIFI_BT" class="Default">
+      <node ref="A2" pin="ANT_WIFI_BT" pinfunction="ANT_WIFI_BT" pintype="passive"/>
+      <node ref="U1" pin="129" pinfunction="ANT_WIFI_BT" pintype="passive"/>
+    </net>
+    <net code="4" name="/AUX25" class="Default">
+      <node ref="R22" pin="1" pintype="passive"/>
+      <node ref="U2" pin="22" pinfunction="P25" pintype="passive"/>
+    </net>
+    <net code="5" name="/AUX26" class="Default">
+      <node ref="R23" pin="1" pintype="passive"/>
+      <node ref="U2" pin="23" pinfunction="P26" pintype="passive"/>
+    </net>
+    <net code="6" name="/AUX27" class="Default">
+      <node ref="R24" pin="1" pintype="passive"/>
+      <node ref="U2" pin="24" pinfunction="P27" pintype="passive"/>
+    </net>
+    <net code="7" name="/BAT_NTC" class="Default">
+      <node ref="BT1" pin="BAT_NTC" pinfunction="BAT_NTC" pintype="passive"/>
+      <node ref="P3" pin="BAT_NTC" pinfunction="BAT_NTC" pintype="passive"/>
+    </net>
+    <net code="8" name="/BAT_P" class="Default">
+      <node ref="BT1" pin="BAT_P" pinfunction="BAT_P" pintype="passive"/>
+      <node ref="P3" pin="BAT_P" pinfunction="BAT_P" pintype="passive"/>
+      <node ref="P5" pin="BAT_P" pinfunction="BAT_P" pintype="passive"/>
+    </net>
+    <net code="9" name="/BL_PWM" class="Default">
+      <node ref="P7" pin="BL_PWM" pinfunction="BL_PWM" pintype="passive"/>
+      <node ref="U1" pin="152" pinfunction="PWM" pintype="passive"/>
+    </net>
+    <net code="10" name="/CAM11" class="Default">
+      <node ref="A5" pin="CAM11" pinfunction="CAM11" pintype="passive"/>
+      <node ref="J5" pin="CAM11" pinfunction="CAM11" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="LDO2C_1V1" pintype="passive"/>
+    </net>
+    <net code="11" name="/CAM28" class="Default">
+      <node ref="A5" pin="CAM28" pinfunction="CAM28" pintype="passive"/>
+      <node ref="J5" pin="CAM28" pinfunction="CAM28" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="LDO3C_2V8" pintype="passive"/>
+    </net>
+    <net code="12" name="/CAM_SCL" class="Default">
+      <node ref="J5" pin="CAM_SCL" pinfunction="CAM_SCL" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="U1" pin="75" pinfunction="CAM_I2C_SCL" pintype="passive"/>
+    </net>
+    <net code="13" name="/CAM_SDA" class="Default">
+      <node ref="J5" pin="CAM_SDA" pinfunction="CAM_SDA" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="U1" pin="76" pinfunction="CAM_I2C_SDA" pintype="passive"/>
+    </net>
+    <net code="14" name="/CC1" class="Default">
+      <node ref="A3" pin="CC1" pinfunction="CC1" pintype="passive"/>
+      <node ref="J7" pin="A5" pinfunction="CC1" pintype="passive"/>
+      <node ref="P1" pin="CC1" pinfunction="CC1" pintype="passive"/>
+    </net>
+    <net code="15" name="/CC2" class="Default">
+      <node ref="A3" pin="CC2" pinfunction="CC2" pintype="passive"/>
+      <node ref="J7" pin="B5" pinfunction="CC2" pintype="passive"/>
+      <node ref="P1" pin="CC2" pinfunction="CC2" pintype="passive"/>
+    </net>
+    <net code="16" name="/CHG_INT_N" class="Default">
+      <node ref="A6" pin="CHG_INT_N" pinfunction="CHG_INT_N" pintype="passive"/>
+      <node ref="P3" pin="CHG_INT_N" pinfunction="CHG_INT_N" pintype="passive"/>
+      <node ref="U1" pin="59" pinfunction="GPIO24" pintype="passive"/>
+    </net>
+    <net code="17" name="/CSI1_CLK_N" class="Default">
+      <node ref="J5" pin="CSI1_CLK_N" pinfunction="CSI1_CLK_N" pintype="passive"/>
+      <node ref="U1" pin="89" pinfunction="CSI1_CLK_N" pintype="passive"/>
+    </net>
+    <net code="18" name="/CSI1_CLK_P" class="Default">
+      <node ref="J5" pin="CSI1_CLK_P" pinfunction="CSI1_CLK_P" pintype="passive"/>
+      <node ref="U1" pin="88" pinfunction="CSI1_CLK_P" pintype="passive"/>
+    </net>
+    <net code="19" name="/CSI1_LN0_N" class="Default">
+      <node ref="J5" pin="CSI1_LN0_N" pinfunction="CSI1_LN0_N" pintype="passive"/>
+      <node ref="U1" pin="91" pinfunction="CSI1_LN0_N" pintype="passive"/>
+    </net>
+    <net code="20" name="/CSI1_LN0_P" class="Default">
+      <node ref="J5" pin="CSI1_LN0_P" pinfunction="CSI1_LN0_P" pintype="passive"/>
+      <node ref="U1" pin="90" pinfunction="CSI1_LN0_P" pintype="passive"/>
+    </net>
+    <net code="21" name="/CSI1_LN1_N" class="Default">
+      <node ref="J5" pin="CSI1_LN1_N" pinfunction="CSI1_LN1_N" pintype="passive"/>
+      <node ref="U1" pin="93" pinfunction="CSI1_LN1_N" pintype="passive"/>
+    </net>
+    <net code="22" name="/CSI1_LN1_P" class="Default">
+      <node ref="J5" pin="CSI1_LN1_P" pinfunction="CSI1_LN1_P" pintype="passive"/>
+      <node ref="U1" pin="92" pinfunction="CSI1_LN1_P" pintype="passive"/>
+    </net>
+    <net code="23" name="/DSI_CLK_N" class="Default">
+      <node ref="J3" pin="DSI_CLK_N" pinfunction="DSI_CLK_N" pintype="passive"/>
+      <node ref="U1" pin="116" pinfunction="DSI_CLK_N" pintype="passive"/>
+    </net>
+    <net code="24" name="/DSI_CLK_P" class="Default">
+      <node ref="J3" pin="DSI_CLK_P" pinfunction="DSI_CLK_P" pintype="passive"/>
+      <node ref="U1" pin="115" pinfunction="DSI_CLK_P" pintype="passive"/>
+    </net>
+    <net code="25" name="/DSI_LN0_N" class="Default">
+      <node ref="J3" pin="DSI_LN0_N" pinfunction="DSI_LN0_N" pintype="passive"/>
+      <node ref="U1" pin="118" pinfunction="DSI_LN0_N" pintype="passive"/>
+    </net>
+    <net code="26" name="/DSI_LN0_P" class="Default">
+      <node ref="J3" pin="DSI_LN0_P" pinfunction="DSI_LN0_P" pintype="passive"/>
+      <node ref="U1" pin="117" pinfunction="DSI_LN0_P" pintype="passive"/>
+    </net>
+    <net code="27" name="/DSI_LN1_N" class="Default">
+      <node ref="J3" pin="DSI_LN1_N" pinfunction="DSI_LN1_N" pintype="passive"/>
+      <node ref="U1" pin="120" pinfunction="DSI_LN1_N" pintype="passive"/>
+    </net>
+    <net code="28" name="/DSI_LN1_P" class="Default">
+      <node ref="J3" pin="DSI_LN1_P" pinfunction="DSI_LN1_P" pintype="passive"/>
+      <node ref="U1" pin="119" pinfunction="DSI_LN1_P" pintype="passive"/>
+    </net>
+    <net code="29" name="/EAR_M" class="Default">
+      <node ref="A1" pin="EAR_M" pinfunction="EAR_M" pintype="passive"/>
+      <node ref="U1" pin="52" pinfunction="EAR_M" pintype="passive"/>
+    </net>
+    <net code="30" name="/EAR_P" class="Default">
+      <node ref="A1" pin="EAR_P" pinfunction="EAR_P" pintype="passive"/>
+      <node ref="U1" pin="53" pinfunction="EAR_P" pintype="passive"/>
+    </net>
+    <net code="31" name="/GATE_N" class="Default">
+      <node ref="P1" pin="GATE_N" pinfunction="GATE_N" pintype="passive"/>
+      <node ref="P2" pin="GATE_N" pinfunction="GATE_N" pintype="passive"/>
+    </net>
+    <net code="32" name="/GND" class="Default">
+      <node ref="A1" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="A2" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="A3" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="A4" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="A5" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="A6" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="BT1" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="FPC_1" pintype="passive"/>
+      <node ref="J2" pin="13" pinfunction="FPC_13" pintype="passive"/>
+      <node ref="J2" pin="24" pinfunction="FPC_24" pintype="passive"/>
+      <node ref="J3" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="J4" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="J5" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="J6" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="J7" pin="A1" pinfunction="GND" pintype="passive"/>
+      <node ref="J7" pin="A12" pinfunction="GND" pintype="passive"/>
+      <node ref="J7" pin="B1" pinfunction="GND" pintype="passive"/>
+      <node ref="J7" pin="B12" pinfunction="GND" pintype="passive"/>
+      <node ref="P1" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P2" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P3" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P4" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P5" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P6" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="P7" pin="GND" pinfunction="GND" pintype="passive"/>
+      <node ref="U1" pin="GND_ALL" pinfunction="GND" pintype="passive"/>
+      <node ref="U2" pin="25" pinfunction="GND" pintype="passive"/>
+      <node ref="U2" pin="26" pinfunction="ADDR" pintype="passive"/>
+      <node ref="U2" pin="EP" pinfunction="GND" pintype="passive"/>
+    </net>
+    <net code="33" name="/IO18" class="Default">
+      <node ref="A5" pin="IO18" pinfunction="IO18" pintype="passive"/>
+      <node ref="J3" pin="IO18" pinfunction="IO18" pintype="passive"/>
+      <node ref="J4" pin="IO18" pinfunction="IO18" pintype="passive"/>
+      <node ref="J5" pin="IO18" pinfunction="IO18" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="LDO12A_1V8" pintype="passive"/>
+    </net>
+    <net code="34" name="/K01" class="Default">
+      <node ref="J2" pin="2" pinfunction="FPC_2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="P00" pintype="passive"/>
+    </net>
+    <net code="35" name="/K02" class="Default">
+      <node ref="J2" pin="3" pinfunction="FPC_3" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="P01" pintype="passive"/>
+    </net>
+    <net code="36" name="/K03" class="Default">
+      <node ref="J2" pin="4" pinfunction="FPC_4" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="P02" pintype="passive"/>
+    </net>
+    <net code="37" name="/K04" class="Default">
+      <node ref="J2" pin="5" pinfunction="FPC_5" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="P03" pintype="passive"/>
+    </net>
+    <net code="38" name="/K05" class="Default">
+      <node ref="J2" pin="6" pinfunction="FPC_6" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="P04" pintype="passive"/>
+    </net>
+    <net code="39" name="/K06" class="Default">
+      <node ref="J2" pin="7" pinfunction="FPC_7" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="P05" pintype="passive"/>
+    </net>
+    <net code="40" name="/K07" class="Default">
+      <node ref="J2" pin="8" pinfunction="FPC_8" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="P06" pintype="passive"/>
+    </net>
+    <net code="41" name="/K08" class="Default">
+      <node ref="J2" pin="9" pinfunction="FPC_9" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="P07" pintype="passive"/>
+    </net>
+    <net code="42" name="/K09" class="Default">
+      <node ref="J2" pin="10" pinfunction="FPC_10" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="P10" pintype="passive"/>
+    </net>
+    <net code="43" name="/K10" class="Default">
+      <node ref="J2" pin="11" pinfunction="FPC_11" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="P11" pintype="passive"/>
+    </net>
+    <net code="44" name="/K11" class="Default">
+      <node ref="J2" pin="12" pinfunction="FPC_12" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="P12" pintype="passive"/>
+    </net>
+    <net code="45" name="/K12" class="Default">
+      <node ref="J2" pin="14" pinfunction="FPC_14" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="P13" pintype="passive"/>
+    </net>
+    <net code="46" name="/K13" class="Default">
+      <node ref="J2" pin="15" pinfunction="FPC_15" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="P14" pintype="passive"/>
+    </net>
+    <net code="47" name="/K14" class="Default">
+      <node ref="J2" pin="16" pinfunction="FPC_16" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="P15" pintype="passive"/>
+    </net>
+    <net code="48" name="/K15" class="Default">
+      <node ref="J2" pin="17" pinfunction="FPC_17" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="P16" pintype="passive"/>
+    </net>
+    <net code="49" name="/K16" class="Default">
+      <node ref="J2" pin="18" pinfunction="FPC_18" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="U2" pin="16" pinfunction="P17" pintype="passive"/>
+    </net>
+    <net code="50" name="/K17" class="Default">
+      <node ref="J2" pin="19" pinfunction="FPC_19" pintype="passive"/>
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="U2" pin="17" pinfunction="P20" pintype="passive"/>
+    </net>
+    <net code="51" name="/K18" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="J2" pin="20" pinfunction="FPC_20" pintype="passive"/>
+      <node ref="P6" pin="K18" pinfunction="K18" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R22" pin="2" pintype="passive"/>
+      <node ref="R23" pin="2" pintype="passive"/>
+      <node ref="R24" pin="2" pintype="passive"/>
+      <node ref="R25" pin="2" pintype="passive"/>
+      <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R27" pin="2" pintype="passive"/>
+      <node ref="R28" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U2" pin="18" pinfunction="P21" pintype="passive"/>
+      <node ref="U2" pin="27" pinfunction="VCCP" pintype="passive"/>
+      <node ref="U2" pin="31" pinfunction="VCCI" pintype="passive"/>
+    </net>
+    <net code="52" name="/K19" class="Default">
+      <node ref="J2" pin="21" pinfunction="FPC_21" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U2" pin="19" pinfunction="P22" pintype="passive"/>
+    </net>
+    <net code="53" name="/K20" class="Default">
+      <node ref="J2" pin="22" pinfunction="FPC_22" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="U2" pin="20" pinfunction="P23" pintype="passive"/>
+    </net>
+    <net code="54" name="/K21" class="Default">
+      <node ref="J2" pin="23" pinfunction="FPC_23" pintype="passive"/>
+      <node ref="R21" pin="1" pintype="passive"/>
+      <node ref="U2" pin="21" pinfunction="P24" pintype="passive"/>
+    </net>
+    <net code="55" name="/KEY_INT_N" class="Default">
+      <node ref="R27" pin="1" pintype="passive"/>
+      <node ref="U1" pin="199" pinfunction="GPIO2" pintype="passive"/>
+      <node ref="U2" pin="32" pinfunction="INT_N" pintype="passive"/>
+    </net>
+    <net code="56" name="/KEY_SCL" class="Default">
+      <node ref="R25" pin="1" pintype="passive"/>
+      <node ref="U1" pin="245" pinfunction="GPIO1_I2C00_SCL" pintype="passive"/>
+      <node ref="U2" pin="29" pinfunction="SCL" pintype="passive"/>
+    </net>
+    <net code="57" name="/KEY_SDA" class="Default">
+      <node ref="R26" pin="1" pintype="passive"/>
+      <node ref="U1" pin="246" pinfunction="GPIO0_I2C00_SDA" pintype="passive"/>
+      <node ref="U2" pin="30" pinfunction="SDA" pintype="passive"/>
+    </net>
+    <net code="58" name="/KRESET_N" class="Default">
+      <node ref="R28" pin="1" pintype="passive"/>
+      <node ref="U2" pin="28" pinfunction="RESET_N" pintype="passive"/>
+    </net>
+    <net code="59" name="/LCD_RST" class="Default">
+      <node ref="J3" pin="LCD_RST" pinfunction="LCD_RST" pintype="passive"/>
+      <node ref="U1" pin="127" pinfunction="LCD_RST" pintype="passive"/>
+    </net>
+    <net code="60" name="/LCD_TE" class="Default">
+      <node ref="J3" pin="LCD_TE" pinfunction="LCD_TE" pintype="passive"/>
+      <node ref="U1" pin="126" pinfunction="LCD_TE" pintype="passive"/>
+    </net>
+    <net code="61" name="/LCM28" class="Default">
+      <node ref="A5" pin="LCM28" pinfunction="LCM28" pintype="passive"/>
+      <node ref="J3" pin="LCM28" pinfunction="LCM28" pintype="passive"/>
+      <node ref="J4" pin="LCM28" pinfunction="LCM28" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="ELDO1_2V8" pintype="passive"/>
+    </net>
+    <net code="62" name="/LED_A" class="Default">
+      <node ref="J3" pin="LED_A" pinfunction="LED_A" pintype="passive"/>
+      <node ref="P7" pin="LED_A" pinfunction="LED_A" pintype="passive"/>
+    </net>
+    <net code="63" name="/LED_K" class="Default">
+      <node ref="J3" pin="LED_K" pinfunction="LED_K" pintype="passive"/>
+      <node ref="P7" pin="LED_K" pinfunction="LED_K" pintype="passive"/>
+    </net>
+    <net code="64" name="/MCAM_MCLK" class="Default">
+      <node ref="J5" pin="MCAM_MCLK" pinfunction="MCAM_MCLK" pintype="passive"/>
+      <node ref="U1" pin="99" pinfunction="MCAM_MCLK" pintype="passive"/>
+    </net>
+    <net code="65" name="/MCAM_PWDN" class="Default">
+      <node ref="J5" pin="MCAM_PWDN" pinfunction="MCAM_PWDN" pintype="passive"/>
+      <node ref="U1" pin="73" pinfunction="MCAM_PWDN" pintype="passive"/>
+    </net>
+    <net code="66" name="/MCAM_RST" class="Default">
+      <node ref="J5" pin="MCAM_RST" pinfunction="MCAM_RST" pintype="passive"/>
+      <node ref="U1" pin="74" pinfunction="MCAM_RST" pintype="passive"/>
+    </net>
+    <net code="67" name="/MIC1_M" class="Default">
+      <node ref="A1" pin="MIC1_M" pinfunction="MIC1_M" pintype="passive"/>
+      <node ref="U1" pin="45" pinfunction="MIC1_M" pintype="passive"/>
+    </net>
+    <net code="68" name="/MIC1_P" class="Default">
+      <node ref="A1" pin="MIC1_P" pinfunction="MIC1_P" pintype="passive"/>
+      <node ref="U1" pin="44" pinfunction="MIC1_P" pintype="passive"/>
+    </net>
+    <net code="69" name="/PD_ALERT_N" class="Default">
+      <node ref="A6" pin="PD_ALERT_N" pinfunction="PD_ALERT_N" pintype="passive"/>
+      <node ref="P1" pin="PD_ALERT_N" pinfunction="PD_ALERT_N" pintype="passive"/>
+      <node ref="U1" pin="58" pinfunction="GPIO25" pintype="passive"/>
+    </net>
+    <net code="70" name="/PMIC_KEY" class="Default">
+      <node ref="A4" pin="PMIC_KEY" pinfunction="PMIC_KEY" pintype="passive"/>
+      <node ref="U1" pin="39" pinfunction="PWRKEY" pintype="passive"/>
+    </net>
+    <net code="71" name="/PM_SCL" class="Default">
+      <node ref="A6" pin="PM_SCL" pinfunction="PM_SCL" pintype="passive"/>
+      <node ref="P1" pin="PM_SCL" pinfunction="PM_SCL" pintype="passive"/>
+      <node ref="P3" pin="PM_SCL" pinfunction="PM_SCL" pintype="passive"/>
+      <node ref="P5" pin="PM_SCL" pinfunction="PM_SCL" pintype="passive"/>
+      <node ref="U1" pin="60" pinfunction="GPIO23_I2C10_SCL" pintype="passive"/>
+    </net>
+    <net code="72" name="/PM_SDA" class="Default">
+      <node ref="A6" pin="PM_SDA" pinfunction="PM_SDA" pintype="passive"/>
+      <node ref="P1" pin="PM_SDA" pinfunction="PM_SDA" pintype="passive"/>
+      <node ref="P3" pin="PM_SDA" pinfunction="PM_SDA" pintype="passive"/>
+      <node ref="P5" pin="PM_SDA" pinfunction="PM_SDA" pintype="passive"/>
+      <node ref="U1" pin="61" pinfunction="GPIO22_I2C10_SDA" pintype="passive"/>
+    </net>
+    <net code="73" name="/REF18" class="Default">
+      <node ref="A6" pin="REF18" pinfunction="REF18" pintype="passive"/>
+      <node ref="P6" pin="REF18" pinfunction="REF18" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="LDO9A_1V8" pintype="passive"/>
+    </net>
+    <net code="74" name="/SHIELD" class="Default">
+      <node ref="A3" pin="SHIELD" pinfunction="SHIELD" pintype="passive"/>
+      <node ref="J7" pin="SH" pinfunction="SHIELD" pintype="passive"/>
+    </net>
+    <net code="75" name="/SIM_C" class="Default">
+      <node ref="J6" pin="SIM_C" pinfunction="SIM_C" pintype="passive"/>
+      <node ref="U1" pin="143" pinfunction="USIM1_CLK" pintype="passive"/>
+    </net>
+    <net code="76" name="/SIM_D" class="Default">
+      <node ref="J6" pin="SIM_D" pinfunction="SIM_D" pintype="passive"/>
+      <node ref="R33" pin="1" pintype="passive"/>
+      <node ref="U1" pin="142" pinfunction="USIM1_DATA" pintype="passive"/>
+    </net>
+    <net code="77" name="/SIM_R" class="Default">
+      <node ref="J6" pin="SIM_R" pinfunction="SIM_R" pintype="passive"/>
+      <node ref="U1" pin="144" pinfunction="USIM1_RST" pintype="passive"/>
+    </net>
+    <net code="78" name="/SIM_VCC" class="Default">
+      <node ref="J6" pin="SIM_VCC" pinfunction="SIM_VCC" pintype="passive"/>
+      <node ref="R33" pin="2" pintype="passive"/>
+      <node ref="U1" pin="141" pinfunction="USIM1_VDD" pintype="passive"/>
+    </net>
+    <net code="79" name="/SPK_M" class="Default">
+      <node ref="A1" pin="SPK_M" pinfunction="SPK_M" pintype="passive"/>
+      <node ref="U1" pin="54" pinfunction="SPK_M" pintype="passive"/>
+    </net>
+    <net code="80" name="/SPK_P" class="Default">
+      <node ref="A1" pin="SPK_P" pinfunction="SPK_P" pintype="passive"/>
+      <node ref="U1" pin="55" pinfunction="SPK_P" pintype="passive"/>
+    </net>
+    <net code="81" name="/SYS_RAW" class="Default">
+      <node ref="P3" pin="SYS_RAW" pinfunction="SYS_RAW" pintype="passive"/>
+      <node ref="P4" pin="SYS_RAW" pinfunction="SYS_RAW" pintype="passive"/>
+    </net>
+    <net code="82" name="/TP_INT" class="Default">
+      <node ref="J4" pin="TP_INT" pinfunction="TP_INT" pintype="passive"/>
+      <node ref="U1" pin="139" pinfunction="TP_INT" pintype="passive"/>
+    </net>
+    <net code="83" name="/TP_RST" class="Default">
+      <node ref="J4" pin="TP_RST" pinfunction="TP_RST" pintype="passive"/>
+      <node ref="U1" pin="138" pinfunction="TP_RST" pintype="passive"/>
+    </net>
+    <net code="84" name="/TP_SCL" class="Default">
+      <node ref="J4" pin="TP_SCL" pinfunction="TP_SCL" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+      <node ref="U1" pin="140" pinfunction="TP_I2C_SCL" pintype="passive"/>
+    </net>
+    <net code="85" name="/TP_SDA" class="Default">
+      <node ref="J4" pin="TP_SDA" pinfunction="TP_SDA" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+      <node ref="U1" pin="206" pinfunction="TP_I2C_SDA" pintype="passive"/>
+    </net>
+    <net code="86" name="/USB_5V" class="Default">
+      <node ref="P2" pin="USB_5V" pinfunction="USB_5V" pintype="passive"/>
+      <node ref="P3" pin="USB_5V" pinfunction="USB_5V" pintype="passive"/>
+      <node ref="U1" pin="41" pinfunction="USB_VBUS" pintype="passive"/>
+      <node ref="U1" pin="42" pinfunction="USB_VBUS" pintype="passive"/>
+    </net>
+    <net code="87" name="/USB_DM" class="Default">
+      <node ref="A3" pin="USB_DM" pinfunction="USB_DM" pintype="passive"/>
+      <node ref="J7" pin="A7" pinfunction="DM" pintype="passive"/>
+      <node ref="J7" pin="B7" pinfunction="DM" pintype="passive"/>
+      <node ref="U1" pin="33" pinfunction="USB_DM" pintype="passive"/>
+    </net>
+    <net code="88" name="/USB_DP" class="Default">
+      <node ref="A3" pin="USB_DP" pinfunction="USB_DP" pintype="passive"/>
+      <node ref="J7" pin="A6" pinfunction="DP" pintype="passive"/>
+      <node ref="J7" pin="B6" pinfunction="DP" pintype="passive"/>
+      <node ref="U1" pin="32" pinfunction="USB_DP" pintype="passive"/>
+    </net>
+    <net code="89" name="/V38" class="Default">
+      <node ref="A5" pin="V38" pinfunction="V38" pintype="passive"/>
+      <node ref="P4" pin="V38" pinfunction="V38" pintype="passive"/>
+      <node ref="P6" pin="V38" pinfunction="V38" pintype="passive"/>
+      <node ref="P7" pin="V38" pinfunction="V38" pintype="passive"/>
+      <node ref="U1" pin="36" pinfunction="VBAT" pintype="passive"/>
+      <node ref="U1" pin="37" pinfunction="VBAT" pintype="passive"/>
+      <node ref="U1" pin="38" pinfunction="VBAT" pintype="passive"/>
+    </net>
+    <net code="90" name="/VBUS_RAW" class="Default">
+      <node ref="A3" pin="VBUS_RAW" pinfunction="VBUS_RAW" pintype="passive"/>
+      <node ref="J7" pin="A4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J7" pin="A9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J7" pin="B4" pinfunction="VBUS" pintype="passive"/>
+      <node ref="J7" pin="B9" pinfunction="VBUS" pintype="passive"/>
+      <node ref="P1" pin="VBUS_RAW" pinfunction="VBUS_RAW" pintype="passive"/>
+      <node ref="P2" pin="VBUS_RAW" pinfunction="VBUS_RAW" pintype="passive"/>
+    </net>
+  </nets>
+</export>

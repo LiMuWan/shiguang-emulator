@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.jar binary
+*.dll binary
+*.zip binary
+*.apk binary
+*.mrp binary
+*.png binary
+*.ico binary
+*.mp4 binary
+*.stl binary
+*.jad -text
+*.kicad_pcb -text
+*.kicad_sch -text
+*.step -text
+*.csv -text
+emulator/java/m3g/** linguist-vendored
+emulator/java/licenses/** linguist-vendored
+emulator/licenses/** linguist-vendored
+handbook.html linguist-generated
+hardware/**/*.svg linguist-generated
+hardware/**/*.xml linguist-generated

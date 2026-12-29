@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾光 K21 · 工程手册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeede8;color:#20221f;font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1240px;padding:0 46px 60px;margin:auto}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:23px 0;border-bottom:1px solid #c7c8c0}
+.logo{font-size:18px;font-weight:900;letter-spacing:2px;display:flex;gap:14px;align-items:center}
+.logo i{width:10px;height:10px;transform:skew(-15deg);background:#fa632b;margin:0 13px;box-shadow:-12px 0 #272925,12px 0 #272925,0 12px #272925,12px 12px #272925,-12px 12px #fa632b,0 -12px #272925,-12px -12px #272925,12px -12px #fa632b}
+nav{flex-wrap:wrap;font-size:14px;gap:24px}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#b33a00;text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:2fr 3fr;align-items:center;padding:52px 0;gap:26px}
+picture{display:block;overflow:hidden;border-radius:16px;position:relative;aspect-ratio:1.58}
+picture img{display:block;width:100%;position:absolute;top:50%;transform:translateY(-50%)}
+.hero small,.num{font:600 13px/1.5 Consolas,monospace;letter-spacing:1px;color:#a84116}
+h1{font:800 clamp(70px,9vw,124px)/1 Arial;letter-spacing:-6px;margin:12px 0}
+h1 b{color:#f56028}
+h2{font-size:29px;line-height:1.4;margin:0 0 12px}
+p{color:#51554f;margin:0 0 16px}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.buttons a{border-radius:11px;background:#20221f;color:white;padding:12px 18px;font-weight:bold}
+.buttons a+a{color:#20221f;background:transparent;border:1px solid #85877f}
+.strip{background:#20221f;color:white;display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;border-radius:14px}
+.strip div{padding:0 27px;border-left:1px solid #464a43;font-size:14px;color:#c4c7bb}
+.strip div:first-child{border:0}
+.strip strong{display:block;font-size:21px;color:white}
+section{margin-top:58px}
+section h2{display:flex;align-items:center;gap:20px;border-bottom:1px solid #b5b8ac;padding-bottom:15px}
+article{display:grid;grid-template-columns:19% 51% 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #d3d4cd}
+article h3{margin:0;font-size:18px}article p{font-size:15px;margin:0}
+article div{display:flex;gap:5px 15px;align-content:start;flex-wrap:wrap}
+article a,.note a,.row a{font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#bcaba0;text-underline-offset:4px}
+.note{padding:16px 20px;border-left:4px solid #fa632b;background:#faf9f5;margin:22px 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:18px 0}
+figure{margin:0;padding:18px;border-radius:14px;background:#e2e2db}
+figure img{display:block;margin:0 auto 15px;width:100%;max-width:240px;image-rendering:pixelated}
+figcaption{text-align:center;font-size:14px}
+.row{border-top:1px solid #c7c8c0;padding-top:20px;margin-top:52px;font-size:14px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:30px 0}main{padding:0 20px 40px}.strip{grid-template-columns:1fr 1fr;gap:14px 0}.strip div{padding:0 13px;font-size:13px}.strip strong{font-size:17px}header{align-items:flex-start;flex-direction:column}nav{gap:15px}article{grid-template-columns:1fr;gap:8px}.cards{gap:8px}figure{padding:5px}figcaption{font-size:12px}.row{gap:8px}}
+</style>
+</head>
+<body><main>
+<header><div class="logo"><i></i>拾光　SHIGUANG</div><nav><a href="#device">硬件设计</a><a href="#retro">怀旧游戏</a><a href="#lab">系统与验证</a><a href="handbook.html#intro">工程总览 ↗</a></nav></header>
+<div class="hero"><div><small>ENGINEERING PROTOTYPE　/　A0</small><h1>K21<b>.</b></h1><h2>一只手，也能玩得顺手。</h2><p>四向独立按键，带定位凸条的数字 5。<br>在电脑上按 2、1、Enter，试一局贪吃蛇。</p>
+<div class="buttons"><a href="preview/index.html">体验交互样机　↗</a><a href="android/out/K21-debug.apk" download>安卓测试 APK　↓</a></div></div>
+<picture><img src="preview/K21-models.png" alt="石墨黑机背、米白桌面和雾松绿游戏中的 K21"></picture></div>
+<div class="strip"><div><strong>54 × 139 mm</strong>试握模型总厚 15.8 mm</div><div><strong>480 × 640</strong>2.8 英寸级 · 60 Hz 目标</div><div><strong>21 枚独立键</strong>方向与数字可并行输入</div><div><strong>4 GB + 64 GB</strong>Android 13 模组方案</div></div>
+<div class="note"><strong>本版进度</strong>　按键子板已布线，桌面测试包已构建。主板仅有接口图与摆位规划，整机尚未打样。没有完整刷机包，也没有实测按键延迟。<a href="handbook.html#process">查看从选料到试产的流程</a></div>
+<section id="device"><h2><span class="num">01</span>硬件与手感</h2>
+<article><h3>机身和屏幕</h3><p>按标准 F22 的 2.8 英寸、480 × 640 设计。候选屏图纸为 2.83 英寸，需比对原机。打印模型只用于试握，键帽固定。</p><div><a href="hardware/mechanical/K21-dimensions.svg">A4 等比图</a><a href="hardware/mechanical/K21-grip.step" download>STEP</a><a href="hardware/mechanical/K21-grip.stl" download>STL</a><a href="preview/K21-models.png">三色外观</a></div></article>
+<article><h3>按键子板</h3><p>21 枚 ALPS 开关分别接到独立输入，中心确认键与四方向分离。双层板通过 KiCad 电气与布线检查，尚未实测回弹。</p><div><a href="hardware/keypad/layout.svg">双层布线</a><a href="hardware/keypad/keypad.svg">原理图</a><a href="hardware/keypad/print-1to1.svg">试按纸样</a><a href="handbook.html#keypad">打样说明</a></div></article>
+<article><h3>主板与供电</h3><p>候选移远 SC668S-CN，按国内单卡 4G、双频 Wi-Fi、蓝牙、后摄和 Type-C 5 V 受电规划。需先验证 VoLTE、屏摄驱动和电池保护。</p><div><a href="hardware/mainboard/carrier.svg">接口图</a><a href="hardware/mainboard/plan.svg">摆位草案</a><a href="hardware/mainboard/candidates.csv">候选物料</a><a href="handbook.html#mainboard">设计说明</a></div></article></section>
+<section id="retro"><h2><span class="num">02</span>旧游戏怎样运行</h2>
+<p>安卓桌面按 2、4，选择九宫灯。从初始状态依次按 1、5、8，九格会全部点亮。下图来自独立桌面引擎的交叉测试。</p>
+<div class="cards"><figure><img src="retro/mrp/vmrp-NineLights-start.png" alt="九宫灯初始状态"><figcaption>MRP · 九宫灯</figcaption></figure><figure><img src="retro/mrp/vmrp-NineLights-win.png" alt="九灯全亮"><figcaption>MRP · 通关状态</figcaption></figure><figure><img src="retro/mrp/vmrp-KeyLab-chord.png" alt="按键测试"><figcaption>MRP · 上＋右＋5</figcaption></figure></div>
+<article><h3>MRP</h3><p>桌面自带小型解释器，只执行随附的两份原创文件。第三方游戏另需完整运行库及相应授权。</p><div><a href="retro/mrp/NineLights.mrp" download>九宫灯</a><a href="retro/mrp/KeyLab.mrp" download>键盘诊断</a><a href="handbook.html#retro">兼容方案</a></div></article>
+<article><h3>Java ME</h3><p>安装 J2ME Loader 后打开按键手机模式，导入自制测键程序。240 × 320 的游戏画面在全屏时可以放大两倍。</p><div><a href="retro/midlet/KeyLab.jar" download>测试 JAR</a><a href="retro/midlet/KeyLab.png">验证图</a><a href="https://github.com/nikita36078/J2ME-Loader/releases/tag/1.9.1">运行库发布页 ↗</a></div></article>
+<article><h3>冒泡社区</h3><p>现有官网介绍入口。旧版账号、聊天和网游依赖运营方服务器，未验证恢复或登录。</p><div><a href="https://www.kmgame1.com/about.html">社区介绍 ↗</a></div></article></section>
+<section id="lab"><h2><span class="num">03</span>系统与验证</h2>
+<article><h3>轻量桌面</h3><p>安装测试包后先当普通应用打开，按 3 调用系统相机，按 4、2 查看按键记录。拨号、联网和拍照依赖现有系统与硬件。网页仅模拟这些功能。</p><div><a href="handbook.html#android">安装与移植</a><a href="system/input.csv">21 键对照</a><a href="android/build.py">构建脚本</a></div></article>
+<article><h3>跟手度</h3><p>目标是 1,000 次触发中 95% 在 50 毫秒内出现画面反馈，99% 在 80 毫秒内。需用触点和光电探头实测，另验连续按压和组合键。</p><div><a href="tests/acceptance.csv">验收表</a><a href="tests/latency.py">分析工具</a><a href="tests/verify.py">一致性检查</a></div></article>
+</section>
+<div class="row"><span>拾光 K21　/　工程验证前版本　·　2026.12</span><a href="preview/index.html">打开可操作样机　↗</a></div>
+</main></body></html>

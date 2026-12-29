@@ -1,0 +1,18 @@
+<!-- Merge into the separate, authorized MRP runtime application, never the launcher. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <permission android:name="com.mrpoid.mrpliset.permission.K21_IMPORT"
+        android:protectionLevel="signature" />
+    <application>
+        <activity
+            android:name="com.mrpoid.app.K21OpenActivity"
+            android:permission="com.mrpoid.mrpliset.permission.K21_IMPORT"
+            android:exported="true"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/mrp" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

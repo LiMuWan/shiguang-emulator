@@ -1,0 +1,4 @@
+﻿Reference,Part,Quantity,Supplier,Supplier code,Notes
+SW1-SW21,SKRPAKE010,21,ALPS Alpine,LCSC C19724062,顶按，4.2 × 3.2 × 2.5 mm，1.0 N，常开
+PCB,KP21 A,1,定制,,50 × 61 × 0.8 mm，2 层，双面阻焊，正面丝印
+J1,24P-1.00 热压或手焊 FPC,1,定制,,仅焊盘。柔性排线裸铜端尺寸、接触面、长度和应力释放待联调，不装插座

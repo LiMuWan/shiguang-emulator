@@ -1,0 +1,7 @@
+[
+  {"id":"nokia",   "brand":"诺基亚",   "name":"Nokia 6300",    "style":"直板",     "width":240,"height":320},
+  {"id":"n95",     "brand":"诺基亚",   "name":"Nokia N95",     "style":"双向滑盖", "width":240,"height":320},
+  {"id":"n96",     "brand":"诺基亚",   "name":"Nokia N96",     "style":"双向滑盖", "width":240,"height":320},
+  {"id":"samsung", "brand":"三星",     "name":"Samsung D900",  "style":"滑盖",     "width":240,"height":320},
+  {"id":"moto",    "brand":"摩托罗拉", "name":"Moto RAZR V3i", "style":"翻盖",     "width":176,"height":220,"aliases":"Motorola"}
+]

@@ -1,0 +1,4 @@
+# Windows x64 / CPython 3.12
+PyInstaller==6.22.3
+Pillow==12.3.0
+playwright==1.63.0

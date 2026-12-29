@@ -1,0 +1,10 @@
+{
+  "net_count": 22,
+  "smd_pads": 108,
+  "through_vias": 45,
+  "segments": 203,
+  "min_clearance_lower_bound_mm": 0.4,
+  "min_edge_clearance_mm": 0.6,
+  "connected_nets": 22,
+  "electrical_graph": "PASS"
+}

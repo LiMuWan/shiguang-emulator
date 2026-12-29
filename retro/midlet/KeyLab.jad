@@ -1,0 +1,8 @@
+MIDlet-Name: K21 KeyLab
+MIDlet-Vendor: K21
+MIDlet-Version: 1.0.0
+MIDlet-1: K21 KeyLab,,KeyLab
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+MIDlet-Jar-URL: KeyLab.jar
+MIDlet-Jar-Size: 4220

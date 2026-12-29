@@ -1,0 +1,152 @@
+/* K21 EVT: require QUP0 SE0 in I2C mode on GPIO 0/1, GPIO2 as INT.
+ * Map k21_i2c and tlmm labels to the vendor BSP before inclusion.
+ * No AP sleep wake event here. Use the physically separate PMIC PWRKEY.
+ */
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+&k21_i2c {
+    status = "okay";
+    clock-frequency = <400000>;
+    k21_exp: gpio@22 {
+        compatible = "ti,tca6424";
+        reg = <0x22>;
+        gpio-controller;
+        #gpio-cells = <2>;
+        interrupt-parent = <&tlmm>;
+        interrupts = <2 IRQ_TYPE_LEVEL_LOW>;
+        interrupt-controller;
+        #interrupt-cells = <2>;
+    };
+};
+/ {
+    k21-keys {
+        compatible = "gpio-keys";
+        label = "k21-keypad";
+        key-0 {
+            label = "K01-LEFT_SOFT";
+            linux,code = <139>;
+            gpios = <&k21_exp 0 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-1 {
+            label = "K02-BACK";
+            linux,code = <158>;
+            gpios = <&k21_exp 1 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-2 {
+            label = "K03-CALL";
+            linux,code = <231>;
+            gpios = <&k21_exp 2 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-3 {
+            label = "K04-END";
+            linux,code = <107>;
+            gpios = <&k21_exp 3 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-4 {
+            label = "K05-UP";
+            linux,code = <103>;
+            gpios = <&k21_exp 4 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-5 {
+            label = "K06-DOWN";
+            linux,code = <108>;
+            gpios = <&k21_exp 5 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-6 {
+            label = "K07-LEFT";
+            linux,code = <105>;
+            gpios = <&k21_exp 6 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-7 {
+            label = "K08-RIGHT";
+            linux,code = <106>;
+            gpios = <&k21_exp 7 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-8 {
+            label = "K09-OK";
+            linux,code = <352>;
+            gpios = <&k21_exp 8 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-9 {
+            label = "K10-1";
+            linux,code = <2>;
+            gpios = <&k21_exp 9 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-10 {
+            label = "K11-2";
+            linux,code = <3>;
+            gpios = <&k21_exp 10 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-11 {
+            label = "K12-3";
+            linux,code = <4>;
+            gpios = <&k21_exp 11 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-12 {
+            label = "K13-4";
+            linux,code = <5>;
+            gpios = <&k21_exp 12 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-13 {
+            label = "K14-5";
+            linux,code = <6>;
+            gpios = <&k21_exp 13 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-14 {
+            label = "K15-6";
+            linux,code = <7>;
+            gpios = <&k21_exp 14 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-15 {
+            label = "K16-7";
+            linux,code = <8>;
+            gpios = <&k21_exp 15 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-16 {
+            label = "K17-8";
+            linux,code = <9>;
+            gpios = <&k21_exp 16 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-17 {
+            label = "K18-9";
+            linux,code = <10>;
+            gpios = <&k21_exp 17 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-18 {
+            label = "K19-STAR";
+            linux,code = <522>;
+            gpios = <&k21_exp 18 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-19 {
+            label = "K20-0";
+            linux,code = <11>;
+            gpios = <&k21_exp 19 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+        key-20 {
+            label = "K21-HASH";
+            linux,code = <523>;
+            gpios = <&k21_exp 20 GPIO_ACTIVE_LOW>;
+            debounce-interval = <10>;
+        };
+    };
+};

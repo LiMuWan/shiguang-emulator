@@ -1,0 +1,170 @@
+/* Keep the screen in CSS pixels, without transform scaling or a filter on the game. */
+.k21-cradle {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  container-type:size;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+.k21-cradle > .k21-handset {
+  position:relative;
+  width:min(100cqw, var(--fit-w));
+  height:min(100cqh, var(--fit-h));
+  flex:none;
+  padding:0;
+  border:0;
+  line-height:normal;
+  isolation:isolate;
+}
+.k21-handset > svg.k21-case {
+  pointer-events:none;
+  position:absolute;
+  width:100%;height:100%;
+  inset:0;display:block;
+  overflow:visible;
+  stroke:none;
+  filter:drop-shadow(0 .35cqh .4cqh #03091645) drop-shadow(.3cqh 2cqh 2.5cqh #0a112336);
+}
+.k21-handset > svg.k21-case text {
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-style:normal;
+  line-height:1;
+  text-transform:none;
+  letter-spacing:normal;
+}
+:where(.k21-handset) > .lcd {
+  position:absolute;
+  overflow:hidden;
+  border:0;
+  background:#08111a;
+  isolation:isolate;
+}
+.k21-handset > button.k21-hit {
+  all:unset;
+  position:absolute;
+  display:block;
+  box-sizing:border-box;
+  cursor:pointer;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  border-radius:var(--curve,5%);
+  /* No easing on key down. Short fade on release. */
+  opacity:0;
+  background:linear-gradient(#ffffff14,#ffffff09);
+  transition:opacity 70ms ease-out;
+}
+.k21-handset > button.k21-hit::before,
+.k21-handset > button.k21-hit::after { content:none }
+@media (hover:hover){
+  .k21-handset > button.k21-hit:hover { opacity:1 }
+}
+.k21-handset > button.k21-hit:focus-visible {
+  opacity:1;background:#99ddff53;box-shadow:inset 0 0 0 2px #99ddff;
+}
+.k21-handset > button.k21-hit.held {
+  opacity:0;
+  transition:none;
+}
+/* All distances here are in the local SVG coordinate system. Keep metal
+   grooves on the plate still as individual legends retreat into their seats. */
+.k21-cap { --travel:translateY(3.55px) scale(.966,.93) }
+.k21-handset[data-model=n95] .k21-number { --travel:translateY(3.4px) scale(.976,.93) }
+.k21-handset[data-model=n96] :is(.k21-number,.k21-soft) { --travel:translateY(3.1px) scale(.973,.935) }
+.k21-handset[data-model=samsung] .k21-number { --travel:translateY(4px) scale(.958,.93) }
+.k21-handset[data-model=moto] :is(.k21-number,.k21-soft) { --travel:translateY(2.85px) scale(.963,.926) }
+.k21-cap.k21-soft { --travel:translateY(3.75px) scale(.941,.90) }
+.k21-cap.k21-center { --travel:translateY(2.8px) scale(.942,.886) }
+.k21-cap.k21-rocker { --travel:translateY(3.15px) scale(.97,.86) }
+.k21-face {
+  transform-origin:center;
+  transform-box:fill-box;
+  transform:var(--press,none);
+  transition:transform var(--switch-time,137ms) var(--spring,cubic-bezier(.21,1.69,.37,1));
+}
+.k21-pocket {
+  opacity:var(--depth,0);
+  transition:opacity var(--switch-time,114ms) ease-out;
+}
+/* A dedicated linkage for each actuator keeps simultaneous keys independent. */
+.k21-handset:has(> .k21-hit.held[data-hardware="MENU"]) [data-cap="MENU"],
+.k21-handset:has(> .k21-hit.held[data-hardware="PLAYER"]) [data-cap="PLAYER"],
+.k21-handset:has(> .k21-hit.held[data-hardware="STOP"]) [data-cap="STOP"],
+.k21-handset:has(> .k21-hit.held[data-hardware="PREV"]) [data-cap="PREV"],
+.k21-handset:has(> .k21-hit.held[data-hardware="NEXT"]) [data-cap="NEXT"],
+.k21-handset:has(> .k21-hit.held[data-key="LS"]) [data-cap="LS"],
+.k21-handset:has(> .k21-hit.held[data-key="RS"]) [data-cap="RS"],
+.k21-handset:has(> .k21-hit.held[data-key="CALL"]) [data-cap="CALL"],
+.k21-handset:has(> .k21-hit.held[data-key="END"]) [data-cap="END"],
+.k21-handset:has(> .k21-hit.held[data-key="U"]) [data-cap="U"],
+.k21-handset:has(> .k21-hit.held[data-key="D"]) [data-cap="D"],
+.k21-handset:has(> .k21-hit.held[data-key="L"]) [data-cap="L"],
+.k21-handset:has(> .k21-hit.held[data-key="R"]) [data-cap="R"],
+.k21-handset:has(> .k21-hit.held[data-key="OK"]) [data-cap="OK"],
+.k21-handset:has(> .k21-hit.held[data-key="1"]) [data-cap="1"],
+.k21-handset:has(> .k21-hit.held[data-key="2"]) [data-cap="2"],
+.k21-handset:has(> .k21-hit.held[data-key="3"]) [data-cap="3"],
+.k21-handset:has(> .k21-hit.held[data-key="4"]) [data-cap="4"],
+.k21-handset:has(> .k21-hit.held[data-key="5"]) [data-cap="5"],
+.k21-handset:has(> .k21-hit.held[data-key="6"]) [data-cap="6"],
+.k21-handset:has(> .k21-hit.held[data-key="7"]) [data-cap="7"],
+.k21-handset:has(> .k21-hit.held[data-key="8"]) [data-cap="8"],
+.k21-handset:has(> .k21-hit.held[data-key="9"]) [data-cap="9"],
+.k21-handset:has(> .k21-hit.held[data-key="*"]) [data-cap="*"],
+.k21-handset:has(> .k21-hit.held[data-key="0"]) [data-cap="0"],
+.k21-handset:has(> .k21-hit.held[data-key="#"]) [data-cap="#"] {
+  --depth:1;
+  --press:var(--travel);
+  --switch-time:30ms;
+  --spring:cubic-bezier(.23,.42,.32,1);
+}
+@media (prefers-reduced-motion:reduce){
+  .k21-handset > button.k21-hit,.k21-pocket,.k21-face {transition:none}
+  .k21-face {transform:none}
+}
+
+/* Only the drawing below the display moves. The LCD and all input nodes stay put. */
+.k21-handset > svg.k21-case.k21-flap {
+  inset:auto 0 0;
+  height:49.89011%; /* lower 454 of 910 units */
+  transform-origin:50% 1.76212%; /* hinge at Y = 464 */
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .k21-slider.k21-opening {
+    transform-box:view-box;
+    animation:k21-slide 350ms cubic-bezier(.3,.08,.2,1);
+  }
+  .k21-slider.k21-opening + .k21-lip-shadow {
+    animation:k21-reveal 350ms linear;
+  }
+  .k21-flap.k21-opening {
+    animation:k21-unfold 460ms cubic-bezier(.28,.08,.32,1);
+  }
+  .k21-handset:has(.k21-hit:is(.held,:active,:focus-visible)) .k21-opening {
+    animation:none;
+  }
+}
+@keyframes k21-slide {
+  from {transform:translateY(-27.8%)}
+  82% {transform:translateY(.35%)}
+  to {transform:translateY(0)}
+}
+@keyframes k21-reveal {
+  0%,18% {opacity:0}
+  32%,100% {opacity:1}
+}
+@keyframes k21-unfold {
+  from {transform:perspective(190cqh) rotateX(84deg);opacity:.76}
+  40% {opacity:1}
+  85% {transform:perspective(190cqh) rotateX(-2.3deg)}
+  to {transform:perspective(190cqh) rotateX(0)}
+}
