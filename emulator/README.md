@@ -12,6 +12,16 @@
 
 ![诺基亚 N96 待机、置顶开关与游戏库](preview.png)
 
+## 百宝箱离线版
+
+待机按 **0**，再按 **#**，或直接点击侧栏的「百宝箱」。这里显示游戏库中的本机 Java ME 应用和内置示例。首次准备 Java 运行库可能需要联网。百宝箱本身不访问移动梦网，不提供在线下载、短信或订购服务。
+
+1. 在列表里按左软键（Q）选择一个可信的 `.jar`。导入后可以查看详情，文件不会自动运行。
+2. 按上下键或 2、8 选择，左右键或 4、6 翻页。按中键或 5 打开详情，再按一次启动。首次打开外部程序时，先核对名称再确认。
+3. 在列表或详情中，按右软键（E）或 0 返回上一级。游戏启动后按键由游戏接管。退出前请先在游戏中存档。
+
+默认游戏库和存档沿用旧版。升级时退出旧版并完整解压新版到新目录。如果原来使用自定义数据目录，请继续使用原来的 `--data` 参数。
+
 ## 切换机型
 
 点击左上角的当前机型，展开按品牌分组的下拉列表。可以输入「诺基亚」「N95」「N96」「滑盖」等关键词筛选，也可以用方向键选中、Enter 确认，Esc 收起。重新启动会恢复上次选择。
@@ -146,6 +156,7 @@ python -B -m droid.check
 python -B java/verify.py
 python -B tests/engine_test.py
 python -B tests/software.py
+python -B tests/treasure.py
 python -B tests/smoke.py
 python -B tests/smoke.py --exe 拾光模拟器.exe
 python -B tests/interaction.py --exe 拾光模拟器.exe

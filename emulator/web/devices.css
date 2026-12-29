@@ -23,6 +23,8 @@
 .model-copy b{font-size:16px;font-weight:650}
 .model-copy em{font-size:12px;margin-top:4px;color:#757870;font-style:normal}
 #modelPopup{
+  /* Keep the options above the filtered shortcut icons in the same column. */
+  z-index:1;
   position:absolute;left:0;top:calc(100% + 8px);width:100%;display:flex;flex-direction:column;
   background:#fffefa;border:1px solid #dcddd4;box-shadow:0 14px 38px #22251e20,0 2px 6px #18191108;
   border-radius:16px;padding:8px;overflow:hidden

@@ -228,6 +228,7 @@ async function importGames(files){
     }catch(e){errors.push(file.name+'　'+e.message)}
   }
   if(selected){
+    if(view==='treasure'&&byId(selected)?.kind==='jar')treasure.select(selected);
     filter='all';favorite=false;position=0;$('#search').value='';renderGames();draw();
     $('.entry[data-id="'+selected+'"]')?.scrollIntoView({block:'nearest'})
   }
@@ -256,7 +257,11 @@ function setupUI(){
   $('#search').onkeydown=e=>{if(e.key==='Escape')$('#searchBtn').click()};
   $('#favorites').onclick=()=>{favorite=!favorite;renderGames()};
   $('#add').onclick=()=>$('#files').click();
-  $('#files').onchange=e=>{let files=[...e.target.files];e.target.value='';if(files.length)importGames(files)};
+  $('#files').onchange=$('#jarFiles').onchange=e=>{
+    const files=[...e.target.files];e.target.value='';
+    if(e.target.id==='jarFiles'&&files.some(f=>!/[.]jar$/i.test(f.name)))return toast('百宝箱仅导入 JAR 文件');
+    if(files.length)importGames(files)
+  };
   window.ondragover=e=>{e.preventDefault();if(e.dataTransfer.types.includes('Files'))$('#drop').hidden=false};
   window.ondragleave=e=>{if(!e.relatedTarget)$('#drop').hidden=true};
   window.ondrop=e=>{e.preventDefault();$('#drop').hidden=true;if(e.dataTransfer.files.length)importGames([...e.dataTransfer.files])};

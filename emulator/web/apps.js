@@ -4,7 +4,8 @@ const phoneApps=(()=>{
   const tiles=[
     ['games','游戏库','#1c96d2','#0e4177'],['symbian','塞班','#6cbaec','#16489a'],['ngage','N-Gage','#91c75c','#226339'],
     ['music','音乐','#fb956c','#b02c51'],['qq','QQ','#61caff','#1161b9'],['calc','计算器','#98a3ad','#3b4857'],
-    ['calendar','日历','#ffb86e','#d34d2d'],['watch','秒表','#6ec9c5','#186174'],['settings','设置','#c5b3ec','#594596']
+    ['calendar','日历','#ffb86e','#d34d2d'],['watch','秒表','#6ec9c5','#186174'],['settings','设置','#c5b3ec','#594596'],
+    ['treasure','百宝箱','#ffc048','#b34e14']
   ];
   const icons=new Map();
   function iconFor([id,name,light,dark]){
@@ -24,6 +25,9 @@ const phoneApps=(()=>{
     if(id==='games'){
       rect(7,16,34,18,8,'#fff');line('M12 25h10M17 20v10',2.8,dark);
       rect(28,24,4,4,2,light);rect(33,20,4,4,2,dark)
+    }else if(id==='treasure'){
+      rect(8,14,32,23,4,'#fff');rect(7,12,34,9,4,'#fff4c4');
+      rect(8,21,32,2,2,dark);rect(20,19,8,10,2,dark);rect(23,21,2,5,1,'#fff4c4')
     }else if(id==='music'){
       line('M18 32V16L34 12V28M18 20L34 16',3);
       rect(9,29,10,7,4,'white');rect(25,25,10,7,4,'white')
@@ -55,15 +59,22 @@ const phoneApps=(()=>{
     c.drawImage(wallpapers[model],0,0,240,320);
     box(c,0,0,240,320,'#0a1424bc');box(c,0,0,240,34,'#06142f88');
     label(c,'应用程序',12,17,16,'#fff','left');
-    label(c,(selected+1)+' / 9',227,17,13,'#cfe8ff','right');
+    label(c,(selected+1)+' / '+tiles.length,227,17,13,'#cfe8ff','right');
     for(let i=0;i<tiles.length;i++){
-      const x=42+i%3*78,y=40+Math.floor(i/3)*81;
+      const x=42+i%3*78,y=36+Math.floor(i/3)*70;
+      if(tiles[i][0]==='treasure'){
+        box(c,9,248,222,34,i===selected?'#2878ad':'#ffffff20');
+        c.drawImage(iconFor(tiles[i]),16,251,28,28);
+        label(c,'百宝箱',52,265,15,'white','left');
+        label(c,'离线版   #',222,265,13,'#ffe4a0','right');
+        continue
+      }
       if(i===selected){
-        c.beginPath();c.roundRect(x-35,y,70,78,8);
+        c.beginPath();c.roundRect(x-35,y,70,68,8);
         c.fillStyle='#7bc7ff66';c.fill();c.strokeStyle='#b4e7ff';c.lineWidth=1;c.stroke()
       }
-      c.drawImage(iconFor(tiles[i]),x-22,y+7,44,44);
-      label(c,tiles[i][1],x,y+63,14,'white','center','Arial',i===selected)
+      c.drawImage(iconFor(tiles[i]),x-20,y+4,40,40);
+      label(c,tiles[i][1],x,y+55,14,'white','center','Arial',i===selected)
     }
     soft(c,'打开','选择','返回',model);c.restore()
   }
@@ -94,6 +105,7 @@ const phoneApps=(()=>{
     if(id==='settings')return settings();
     onStandby(()=>{
       if(id==='games'){view='games';position=0;draw();return}
+      if(id==='treasure'){selected=9;treasure.open();return}
       const canvas=plane(),game={id,kind:'tool',title:tiles.find(t=>t[0]===id)[1]};
       releaseAll();
       const local=id==='music'?musicPlayer(canvas,leave):phoneUtility(id,canvas,leave);
@@ -102,18 +114,24 @@ const phoneApps=(()=>{
   }
   function key(k){
     if(k==='RS'||k==='0')return home();
+    if(k==='#')return open('treasure');
     if(/^[1-9]$/.test(k)){selected=Number(k)-1;return open(tiles[selected][0])}
     if(['LS','OK','CALL'].includes(k))return open(tiles[selected][0]);
-    selected=(selected+({U:-3,D:3,L:-1,R:1}[k]||0)+9)%9;draw()
+    if(k==='D')selected=selected===9?0:Math.min(9,selected+3);
+    if(k==='U')selected=selected<3?9:selected-3;
+    if(k==='L'||k==='R')selected=(selected+(k==='L'?-1:1)+tiles.length)%tiles.length;
+    draw()
   }
   function tap(x,y){
     if(y>=285)return key(x>160?'RS':'OK');
-    if(y<38)return;
-    const index=Math.min(2,Math.floor((y-38)/81))*3+Math.min(2,Math.floor(x/80));
+    if(y<36)return;
+    if(y>=246)return open('treasure');
+    const index=Math.floor((y-36)/70)*3+Math.min(2,Math.floor(x/80));
     selected=index;draw();open(tiles[index][0])
   }
-  for(const t of tiles.slice(1,5)){
+  for(const t of [...tiles.slice(1,5),tiles[9]]){
     const b=btn('',()=>open(t[0]));b.dataset.app=t[0];b.append(iconFor(t),el('span','',t[1]));
+    if(t[0]==='treasure')b.title='离线版 · 本地 Java 游戏与应用';
     $('#shortcuts').append(b)
   }
   $('#allApps').onclick=show;

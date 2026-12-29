@@ -1,5 +1,6 @@
 """Build only the audited Git index in an isolated directory. No publishing."""
 import hashlib
+from io import BytesIO
 from pathlib import Path
 import shutil
 import subprocess
@@ -48,6 +49,7 @@ def main():
             run(tree, python, "-B", script, *extra.get(script, []))
         run(app, python, "-B", "tests/engine_test.py")
         run(app, python, "-B", "tests/software.py")
+        run(app, python, "-B", "tests/treasure.py")
         run(app, python, "-B", "java/build.py")
         # The launcher includes the license for the interpreter actually used.
         shutil.copyfile(Path(sys.base_prefix)/"LICENSE.txt", app/"licenses/Python.txt")
@@ -56,7 +58,10 @@ def main():
         (tree / (NAME + "-Windows.zip")).rename(win)
         verify(win, {NAME + "/" + p for p in ("LICENSE", "THIRD_PARTY.md", "拾光模拟器.exe",
                "desktop/ShiguangWindow.exe", "java/K21Host.jar", "java/M3G.jar", "web/index.html",
-               "licenses/Python.txt", "java/licenses/NOTICE.md", "desktop/LICENSE.txt")})
+               "web/treasure.js", "licenses/Python.txt", "java/licenses/NOTICE.md", "desktop/LICENSE.txt")})
+        with zipfile.ZipFile(win) as z, zipfile.ZipFile(BytesIO(z.read(NAME + "/java/K21Host.jar"))) as host:
+            for interface in ("Message", "BinaryMessage", "TextMessage", "MessageConnection", "MessageListener"):
+                host.getinfo("javax/wireless/messaging/" + interface + ".class")
         games = tree / GAMES
         prefix = "Shiguang-Games/"
         with zipfile.ZipFile(games, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:

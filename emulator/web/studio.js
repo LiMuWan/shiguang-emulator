@@ -191,6 +191,7 @@ function draw(){
   if(active)return;
   screenBox.replaceChildren(desktop);
   if(view==='apps')return phoneApps.draw(ctx);
+  if(view==='treasure')return treasure.paint(ctx);
   position=Math.min(position,state.games.length-1);
   if(view==='home')phoneHome(ctx,model);
   else phoneMenu(ctx,model,state.games,position)
@@ -204,6 +205,7 @@ function desktopKey(k){
     if(k==='CALL'||k==='OK'||k==='LS'||['U','D','L','R'].includes(k)){view='games';position=0;draw();return}
   }
   if(view==='apps')return phoneApps.key(k);
+  if(view==='treasure')return treasure.key(k);
   if(k==='RS')return home();
   if(k==='U'||k==='L')position=(position+state.games.length-1)%state.games.length;
   if(k==='D'||k==='R')position=(position+1)%state.games.length;
@@ -298,6 +300,7 @@ document.addEventListener('pointerdown',e=>{
 desktop.onpointerdown=e=>{
   e.preventDefault();const r=desktop.getBoundingClientRect(),x=(e.clientX-r.left)*240/r.width,y=(e.clientY-r.top)*320/r.height;
   if(view==='apps')return phoneApps.tap(x,y);
+  if(view==='treasure')return treasure.tap(x,y);
   if(y>281)desktopKey(x<80?'LS':x<160?'OK':'RS');
   else if(view==='home')desktopKey('OK');
   else if(y>=43){

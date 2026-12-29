@@ -3,7 +3,7 @@
 .shelf h3{font-size:15px;color:#484c45}
 #allApps{font-size:13px;color:#666c61;padding:3px 0}
 #allApps:hover,.external{color:#b34925}
-#shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:13px -6px 0;gap:3px}
+#shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:13px -6px 0;gap:3px}
 #shortcuts button{gap:7px;padding:6px 0 5px;flex-direction:column;border-radius:12px;font-size:13px;color:#464c42}
 #shortcuts button:hover{background:#e7e8e0}
 #shortcuts button:active{transform:translateY(2px)}

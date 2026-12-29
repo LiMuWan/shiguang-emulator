@@ -37,7 +37,8 @@ package(sorted((BASE / "m3g").rglob("*.java")), BASE / "M3G.jar", 17,
         BASE / "licenses/FreeJ2ME-Plus.txt")
 if "--m3g" in sys.argv:
     raise SystemExit(0)
-package([BASE / "src/K21Host.java"],BASE / "K21Host.jar",17)
+messages = sorted((BASE / "src/javax/wireless/messaging").glob("*.java"))
+package([BASE / "src/K21Host.java", *messages],BASE / "K21Host.jar",17)
 if (BASE / "demo/NineLights.java").is_file():
     package([BASE / "demo/NineLights.java"], BASE / "demo/NineLights.jar",8,
             "MIDlet-Name: Nine Lights\r\nMIDlet-Vendor: K21\r\nMIDlet-Version: 1.0.0\r\n"
